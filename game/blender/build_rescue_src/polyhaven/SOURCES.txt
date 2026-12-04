@@ -1,0 +1,65 @@
+CC0 textures from Poly Haven (https://polyhaven.com/license), 1k JPG, used as source maps for the baked rescue-kit textures.
+
+clay_plaster  https://polyhaven.com/a/clay_plaster
+  clay_plaster_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_diff_1k.jpg
+  clay_plaster_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_nor_gl_1k.jpg
+
+excavated_soil_wall  https://polyhaven.com/a/excavated_soil_wall
+  excavated_soil_wall_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/excavated_soil_wall/excavated_soil_wall_diff_1k.jpg
+  excavated_soil_wall_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/excavated_soil_wall/excavated_soil_wall_nor_gl_1k.jpg
+
+dirt_floor  https://polyhaven.com/a/dirt_floor
+  dirt_floor_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirt_floor/dirt_floor_diff_1k.jpg
+  dirt_floor_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirt_floor/dirt_floor_nor_gl_1k.jpg
+
+dry_ground_rocks  https://polyhaven.com/a/dry_ground_rocks
+  dry_ground_rocks_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_diff_1k.jpg
+  dry_ground_rocks_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_nor_gl_1k.jpg
+
+rocky_trail  https://polyhaven.com/a/rocky_trail
+  rocky_trail_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_diff_1k.jpg
+  rocky_trail_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_nor_gl_1k.jpg
+
+rubble  https://polyhaven.com/a/rubble
+  rubble_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubble/rubble_diff_1k.jpg
+  rubble_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubble/rubble_nor_gl_1k.jpg
+
+old_stone_wall  https://polyhaven.com/a/old_stone_wall
+  old_stone_wall_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_stone_wall/old_stone_wall_diff_1k.jpg
+  old_stone_wall_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_stone_wall/old_stone_wall_nor_gl_1k.jpg
+
+rock_08  https://polyhaven.com/a/rock_08
+  rock_08_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_diff_1k.jpg
+  rock_08_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_nor_gl_1k.jpg
+
+rough_wood  https://polyhaven.com/a/rough_wood
+  rough_wood_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg
+  rough_wood_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg
+
+wood_planks_grey  https://polyhaven.com/a/wood_planks_grey
+  wood_planks_grey_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_diff_1k.jpg
+  wood_planks_grey_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_nor_gl_1k.jpg
+
+weathered_brown_planks  https://polyhaven.com/a/weathered_brown_planks
+  weathered_brown_planks_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg
+  weathered_brown_planks_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg
+
+blue_painted_planks  https://polyhaven.com/a/blue_painted_planks
+  blue_painted_planks_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_painted_planks/blue_painted_planks_diff_1k.jpg
+  blue_painted_planks_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_painted_planks/blue_painted_planks_nor_gl_1k.jpg
+
+bark_brown_02  https://polyhaven.com/a/bark_brown_02
+  bark_brown_02_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg
+  bark_brown_02_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg
+
+reed_roof_03  https://polyhaven.com/a/reed_roof_03
+  reed_roof_03_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/reed_roof_03/reed_roof_03_diff_1k.jpg
+  reed_roof_03_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/reed_roof_03/reed_roof_03_nor_gl_1k.jpg
+
+red_plaster_weathered  https://polyhaven.com/a/red_plaster_weathered
+  red_plaster_weathered_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_plaster_weathered/red_plaster_weathered_diff_1k.jpg
+  red_plaster_weathered_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_plaster_weathered/red_plaster_weathered_nor_gl_1k.jpg
+
+broken_wall  https://polyhaven.com/a/broken_wall
+  broken_wall_diff_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/broken_wall/broken_wall_diff_1k.jpg
+  broken_wall_nor_1k.jpg  https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/broken_wall/broken_wall_nor_gl_1k.jpg

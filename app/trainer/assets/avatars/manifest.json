@@ -1,0 +1,1037 @@
+{
+ "units": "metres",
+ "fps": 30,
+ "skeleton": [
+  "Root",
+  "Hips",
+  "Spine",
+  "Chest",
+  "Neck",
+  "Head",
+  "Prop_Head",
+  "LeftShoulder",
+  "RightShoulder",
+  "LeftUpperArm",
+  "RightUpperArm",
+  "LeftLowerArm",
+  "RightLowerArm",
+  "LeftHand",
+  "RightHand",
+  "Prop_L",
+  "Prop_R",
+  "LeftUpperLeg",
+  "RightUpperLeg",
+  "LeftLowerLeg",
+  "RightLowerLeg",
+  "LeftFoot",
+  "RightFoot",
+  "LeftToes",
+  "RightToes"
+ ],
+ "attach_bones": [
+  "Prop_R",
+  "Prop_L",
+  "Prop_Head"
+ ],
+ "seat": {
+  "seat_height": 0.45,
+  "desk_top": 0.74,
+  "hips_over": "seat centre (character origin)",
+  "desk_near_edge_z_gltf": 0.2
+ },
+ "notes": "All clips are in place (no root motion); move the character at speed_mps to avoid foot sliding. Loops: last frame = first frame.",
+ "items": [
+  {
+   "name": "amina_rescue",
+   "files": [
+    "amina_rescue.glb"
+   ],
+   "kind": "player",
+   "triangles": 4985,
+   "height_m": 1.733,
+   "scale": 0.96,
+   "bytes": 597160,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.73",
+   "material_slots": [
+    "amina_rescue"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "Idle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.052,
+     "key_step": 1
+    },
+    {
+     "name": "Jog",
+     "length": 0.7,
+     "fps": 30,
+     "frames": 21,
+     "loop": true,
+     "speed_mps": 2.8,
+     "seeker": true,
+     "hip_drop_m": 0.068,
+     "key_step": 1
+    },
+    {
+     "name": "CrouchIdle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "CrouchWalk",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": true,
+     "speed_mps": 0.7,
+     "seeker": true,
+     "hip_drop_m": 0.0,
+     "key_step": 1
+    },
+    {
+     "name": "Mark",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Celebrate",
+     "length": 1.8,
+     "fps": 30,
+     "frames": 54,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Inspect",
+     "length": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "student_a",
+   "files": [
+    "student_a.glb"
+   ],
+   "kind": "student",
+   "triangles": 1985,
+   "height_m": 1.756,
+   "scale": 0.99,
+   "bytes": 304696,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.76",
+   "material_slots": [
+    "student_a"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.044,
+     "key_step": 1
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "amina_proctor",
+   "files": [
+    "amina_proctor.glb"
+   ],
+   "kind": "player",
+   "triangles": 4659,
+   "height_m": 1.703,
+   "scale": 0.96,
+   "bytes": 533348,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.7",
+   "material_slots": [
+    "amina_proctor"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "Idle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.052,
+     "key_step": 1
+    },
+    {
+     "name": "Jog",
+     "length": 0.7,
+     "fps": 30,
+     "frames": 21,
+     "loop": true,
+     "speed_mps": 2.8,
+     "seeker": true,
+     "hip_drop_m": 0.068,
+     "key_step": 1
+    },
+    {
+     "name": "CrouchIdle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "CrouchWalk",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": true,
+     "speed_mps": 0.7,
+     "seeker": true,
+     "hip_drop_m": 0.0,
+     "key_step": 1
+    },
+    {
+     "name": "Mark",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Celebrate",
+     "length": 1.8,
+     "fps": 30,
+     "frames": 54,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Inspect",
+     "length": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "youssef_rescue",
+   "files": [
+    "youssef_rescue.glb"
+   ],
+   "kind": "player",
+   "triangles": 4933,
+   "height_m": 1.877,
+   "scale": 1.04,
+   "bytes": 555704,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.88",
+   "material_slots": [
+    "youssef_rescue"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "Idle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.04,
+     "key_step": 1
+    },
+    {
+     "name": "Jog",
+     "length": 0.7,
+     "fps": 30,
+     "frames": 21,
+     "loop": true,
+     "speed_mps": 2.8,
+     "seeker": true,
+     "hip_drop_m": 0.056,
+     "key_step": 1
+    },
+    {
+     "name": "CrouchIdle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "CrouchWalk",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": true,
+     "speed_mps": 0.7,
+     "seeker": true,
+     "hip_drop_m": 0.0,
+     "key_step": 1
+    },
+    {
+     "name": "Mark",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Celebrate",
+     "length": 1.8,
+     "fps": 30,
+     "frames": 54,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Inspect",
+     "length": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "youssef_proctor",
+   "files": [
+    "youssef_proctor.glb"
+   ],
+   "kind": "player",
+   "triangles": 4457,
+   "height_m": 1.845,
+   "scale": 1.04,
+   "bytes": 527672,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.84",
+   "material_slots": [
+    "youssef_proctor"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "Idle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.04,
+     "key_step": 1
+    },
+    {
+     "name": "Jog",
+     "length": 0.7,
+     "fps": 30,
+     "frames": 21,
+     "loop": true,
+     "speed_mps": 2.8,
+     "seeker": true,
+     "hip_drop_m": 0.056,
+     "key_step": 1
+    },
+    {
+     "name": "CrouchIdle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "CrouchWalk",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": true,
+     "speed_mps": 0.7,
+     "seeker": true,
+     "hip_drop_m": 0.0,
+     "key_step": 1
+    },
+    {
+     "name": "Mark",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Celebrate",
+     "length": 1.8,
+     "fps": 30,
+     "frames": 54,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Inspect",
+     "length": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "salma_rescue",
+   "files": [
+    "salma_rescue.glb"
+   ],
+   "kind": "player",
+   "triangles": 5013,
+   "height_m": 1.624,
+   "scale": 0.915,
+   "bytes": 569464,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.62",
+   "material_slots": [
+    "salma_rescue"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "Idle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.068,
+     "key_step": 1
+    },
+    {
+     "name": "Jog",
+     "length": 0.7,
+     "fps": 30,
+     "frames": 21,
+     "loop": true,
+     "speed_mps": 2.8,
+     "seeker": true,
+     "hip_drop_m": 0.076,
+     "key_step": 1
+    },
+    {
+     "name": "CrouchIdle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "CrouchWalk",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": true,
+     "speed_mps": 0.7,
+     "seeker": true,
+     "hip_drop_m": 0.0,
+     "key_step": 1
+    },
+    {
+     "name": "Mark",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Celebrate",
+     "length": 1.8,
+     "fps": 30,
+     "frames": 54,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Inspect",
+     "length": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "salma_proctor",
+   "files": [
+    "salma_proctor.glb"
+   ],
+   "kind": "player",
+   "triangles": 5027,
+   "height_m": 1.624,
+   "scale": 0.915,
+   "bytes": 554700,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.62",
+   "material_slots": [
+    "salma_proctor"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "Idle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.068,
+     "key_step": 1
+    },
+    {
+     "name": "Jog",
+     "length": 0.7,
+     "fps": 30,
+     "frames": 21,
+     "loop": true,
+     "speed_mps": 2.8,
+     "seeker": true,
+     "hip_drop_m": 0.076,
+     "key_step": 1
+    },
+    {
+     "name": "CrouchIdle",
+     "length": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 3
+    },
+    {
+     "name": "CrouchWalk",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": true,
+     "speed_mps": 0.7,
+     "seeker": true,
+     "hip_drop_m": 0.0,
+     "key_step": 1
+    },
+    {
+     "name": "Mark",
+     "length": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Celebrate",
+     "length": 1.8,
+     "fps": 30,
+     "frames": 54,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "Inspect",
+     "length": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": true,
+     "key_step": 1
+    },
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  },
+  {
+   "name": "student_b",
+   "files": [
+    "student_b.glb"
+   ],
+   "kind": "student",
+   "triangles": 2075,
+   "height_m": 1.65,
+   "scale": 0.93,
+   "bytes": 314432,
+   "pivot": "feet centre on the ground, faces +Z in glTF (-Y in Blender)",
+   "collider": "capsule r 0.25 h 1.65",
+   "material_slots": [
+    "student_b"
+   ],
+   "texture": "1024x1024 base colour with baked AO",
+   "clips": [
+    {
+     "name": "StandIdle",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 3
+    },
+    {
+     "name": "Walk",
+     "length": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "speed_mps": 1.4,
+     "seeker": true,
+     "hip_drop_m": 0.064,
+     "key_step": 1
+    },
+    {
+     "name": "SitWrite",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitNervous",
+     "length": 4.0,
+     "fps": 30,
+     "frames": 120,
+     "loop": true,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 2
+    },
+    {
+     "name": "SitCaught",
+     "length": 1.6,
+     "fps": 30,
+     "frames": 48,
+     "loop": false,
+     "speed_mps": 0,
+     "seeker": false,
+     "key_step": 1
+    }
+   ]
+  }
+ ]
+}

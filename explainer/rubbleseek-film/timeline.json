@@ -1,0 +1,542 @@
+{
+ "duration": 86,
+ "beats": [
+  {
+   "t": 0,
+   "kind": "chapter",
+   "name": "site"
+  },
+  {
+   "t": 8,
+   "kind": "chapter",
+   "name": "signal"
+  },
+  {
+   "t": 9.05,
+   "kind": "alert",
+   "name": "A"
+  },
+  {
+   "t": 15.5,
+   "kind": "click",
+   "name": "team"
+  },
+  {
+   "t": 21,
+   "kind": "chapter",
+   "name": "rubble"
+  },
+  {
+   "t": 22,
+   "kind": "click",
+   "name": "material:wood"
+  },
+  {
+   "t": 25,
+   "kind": "click",
+   "name": "material:block"
+  },
+  {
+   "t": 28,
+   "kind": "click",
+   "name": "material:rc"
+  },
+  {
+   "t": 31,
+   "kind": "click",
+   "name": "material:earth"
+  },
+  {
+   "t": 33,
+   "kind": "chapter",
+   "name": "search"
+  },
+  {
+   "t": 46,
+   "kind": "chapter",
+   "name": "track"
+  },
+  {
+   "t": 46.4,
+   "kind": "click",
+   "name": "track"
+  },
+  {
+   "t": 59,
+   "kind": "chapter",
+   "name": "telemetry"
+  },
+  {
+   "t": 66.05,
+   "kind": "alert",
+   "name": "C"
+  },
+  {
+   "t": 67.5,
+   "kind": "chapter",
+   "name": "alert"
+  },
+  {
+   "t": 73,
+   "kind": "button",
+   "name": "short"
+  },
+  {
+   "t": 73,
+   "kind": "mark",
+   "name": "C"
+  }
+ ],
+ "beeps": [
+  {
+   "t": 9.9,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 10.05,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 10.2,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 10.8,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 10.95,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 11.1,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 47.3,
+   "hz": 752,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 48.05,
+   "hz": 832,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 48.8,
+   "hz": 832,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 49.55,
+   "hz": 864,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 50.25,
+   "hz": 864,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 50.95,
+   "hz": 864,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 51.65,
+   "hz": 896,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 52.35,
+   "hz": 928,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 53.05,
+   "hz": 928,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 53.75,
+   "hz": 960,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 54.45,
+   "hz": 1008,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 55.1,
+   "hz": 1072,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 55.75,
+   "hz": 1072,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 56.4,
+   "hz": 1120,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 57,
+   "hz": 1152,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 57.6,
+   "hz": 1184,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 58.2,
+   "hz": 1184,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 58.8,
+   "hz": 1184,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 59.4,
+   "hz": 1184,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 60,
+   "hz": 1184,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 60.6,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 61.15,
+   "hz": 1216,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 61.7,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 62.25,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 62.8,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 63.35,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 63.9,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 64.45,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 65,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 65.55,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 66.1,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 66.65,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 67.2,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 67.4,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 67.6,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 68.25,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 68.45,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 68.65,
+   "hz": 2600,
+   "dur": 0.09,
+   "kind": "alarm"
+  },
+  {
+   "t": 69.3,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 69.85,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 70.4,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 70.95,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 71.5,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 72.05,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 72.6,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 73,
+   "hz": 1800,
+   "dur": 0.3,
+   "kind": "mark"
+  },
+  {
+   "t": 73.65,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 74.2,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 74.75,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 75.3,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 75.85,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 76.4,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 76.95,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 77.5,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 78.05,
+   "hz": 1296,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 78.6,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 79.15,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 79.7,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 80.25,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 80.8,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 81.35,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 81.9,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 82.45,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 83,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 83.55,
+   "hz": 1248,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 84.1,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 84.65,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 85.2,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  },
+  {
+   "t": 85.75,
+   "hz": 1280,
+   "dur": 0.06,
+   "kind": "guide"
+  }
+ ]
+}

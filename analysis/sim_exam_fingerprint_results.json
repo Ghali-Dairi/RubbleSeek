@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "3 seekers (2 front corners + back middle), 4x5 grid",
+    "tables": 20,
+    "model_exact": 47,
+    "model_1table": 79,
+    "fingerprint_exact": 63,
+    "fingerprint_1table": 79
+  },
+  {
+    "scenario": "3 seekers, U-shape",
+    "tables": 14,
+    "model_exact": 48,
+    "model_1table": 86,
+    "fingerprint_exact": 71,
+    "fingerprint_1table": 89
+  },
+  {
+    "scenario": "3 seekers, islands",
+    "tables": 16,
+    "model_exact": 23,
+    "model_1table": 39,
+    "fingerprint_exact": 47,
+    "fingerprint_1table": 61
+  },
+  {
+    "scenario": "4x5 grid, static 3 dB + dynamic 2 dB",
+    "tables": 20,
+    "model_exact": 49,
+    "model_1table": 82,
+    "fingerprint_exact": 79,
+    "fingerprint_1table": 92
+  },
+  {
+    "scenario": "4x5 grid, harsher: static 4 dB + dynamic 3 dB",
+    "tables": 20,
+    "model_exact": 45,
+    "model_1table": 81,
+    "fingerprint_exact": 67,
+    "fingerprint_1table": 86
+  },
+  {
+    "scenario": "6x6 dense lecture",
+    "tables": 36,
+    "model_exact": 25,
+    "model_1table": 47,
+    "fingerprint_exact": 66,
+    "fingerprint_1table": 73
+  },
+  {
+    "scenario": "U-shape",
+    "tables": 14,
+    "model_exact": 60,
+    "model_1table": 93,
+    "fingerprint_exact": 88,
+    "fingerprint_1table": 97
+  },
+  {
+    "scenario": "islands of 4",
+    "tables": 16,
+    "model_exact": 25,
+    "model_1table": 44,
+    "fingerprint_exact": 75,
+    "fingerprint_1table": 82
+  }
+]

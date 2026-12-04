@@ -1,0 +1,3 @@
+Assets downloaded from Poly Haven (https://polyhaven.com), license CC0:
+- HDRI studio_small_09 (2k)
+- Texture concrete_floor_worn_001 (2k: diffuse, normal GL, roughness)

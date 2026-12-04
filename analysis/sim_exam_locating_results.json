@@ -1,0 +1,101 @@
+[
+  {
+    "scenario": "4 seekers, corners, 4x5 grid, sigma 3.5 dB",
+    "tables": 20,
+    "n": 2.51,
+    "medianErr_m": 1.25,
+    "p90Err_m": 2.49,
+    "snap_exact": 50,
+    "snap_1table": 83,
+    "prior_exact": 50,
+    "prior_1table": 83
+  },
+  {
+    "scenario": "2 seekers (front corners), 4x5 grid",
+    "tables": 20,
+    "n": 2.5,
+    "medianErr_m": 2.45,
+    "p90Err_m": 5.05,
+    "snap_exact": 20,
+    "snap_1table": 50,
+    "prior_exact": 19,
+    "prior_1table": 48
+  },
+  {
+    "scenario": "3 seekers, 4x5 grid",
+    "tables": 20,
+    "n": 2.53,
+    "medianErr_m": 1.82,
+    "p90Err_m": 4.45,
+    "snap_exact": 35,
+    "snap_1table": 67,
+    "prior_exact": 35,
+    "prior_1table": 66
+  },
+  {
+    "scenario": "4 seekers, default n (no self-calibration)",
+    "tables": 20,
+    "n": 2.5,
+    "medianErr_m": 1.23,
+    "p90Err_m": 2.78,
+    "snap_exact": 51,
+    "snap_1table": 86,
+    "prior_exact": 52,
+    "prior_1table": 86
+  },
+  {
+    "scenario": "4 seekers, noisy room sigma 6 dB",
+    "tables": 20,
+    "n": 2.51,
+    "medianErr_m": 1.88,
+    "p90Err_m": 4.02,
+    "snap_exact": 33,
+    "snap_1table": 69,
+    "prior_exact": 34,
+    "prior_1table": 70
+  },
+  {
+    "scenario": "4 seekers, U-shape",
+    "tables": 14,
+    "n": 2.65,
+    "medianErr_m": 1.2,
+    "p90Err_m": 2.26,
+    "snap_exact": 53,
+    "snap_1table": 91,
+    "prior_exact": 57,
+    "prior_1table": 91
+  },
+  {
+    "scenario": "4 seekers, islands",
+    "tables": 16,
+    "n": 2.56,
+    "medianErr_m": 1.46,
+    "p90Err_m": 2.64,
+    "snap_exact": 38,
+    "snap_1table": 64,
+    "prior_exact": 38,
+    "prior_1table": 64
+  },
+  {
+    "scenario": "4 seekers, 6x6 dense lecture",
+    "tables": 36,
+    "n": 2.6,
+    "medianErr_m": 1.3,
+    "p90Err_m": 2.47,
+    "snap_exact": 31,
+    "snap_1table": 52,
+    "prior_exact": 31,
+    "prior_1table": 52
+  },
+  {
+    "scenario": "4 seekers at wall midpoints (better geometry)",
+    "tables": 20,
+    "n": 2.58,
+    "medianErr_m": 1.08,
+    "p90Err_m": 2.55,
+    "snap_exact": 53,
+    "snap_1table": 85,
+    "prior_exact": 56,
+    "prior_1table": 83
+  }
+]

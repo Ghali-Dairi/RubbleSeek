@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d0e">
+<title>RubbleSeek Field Trainer</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0d0e; color: #eef2f3; overscroll-behavior: none; }
+  #stage { position: fixed; inset: 0; }
+  #ended { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; justify-items: center; text-align: center;
+    font: 400 15px/1.5 "IBM Plex Sans", system-ui, sans-serif; padding: 24px; }
+  #ended[hidden] { display: none; }
+  #ended h1 { margin: 0; font: 800 40px/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  #ended pre { margin: 0; max-width: 92vw; white-space: pre-wrap; font: 500 12px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: #9fabb1; }
+  #ended button { min-height: 48px; padding: 0 22px; border-radius: 11px; border: 0; background: #ffb020; color: #1a1205;
+    font: 700 18px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ended" hidden><h1>Trainer closed</h1><pre id="res"></pre><button type="button" id="again">Open again</button></div>
+<script type="module">
+// Standalone host for the Field Trainer (tests, Node-RED / desktop demo).
+// URL options: ?level=N (open on that level), ?quality=auto|high|low, ?debug (exposes window.__trainerDebug),
+// ?demo=menu|rescue|exam|both (auto walkthrough that explains detection), &autoplay.
+import {openTrainer} from './trainer.js';
+const q = new URLSearchParams(location.search);
+const stage = document.getElementById('stage');
+const ended = document.getElementById('ended');
+let handle = null;
+async function open() {
+  ended.hidden = true;
+  stage.hidden = false;
+  handle = await openTrainer(stage, {
+    level: q.has('level') ? +q.get('level') : undefined,
+    quality: q.get('quality') || 'auto',
+    debug: q.has('debug'),
+    demo: q.get('demo') || null,          // ?demo=menu | rescue | exam | both (auto walkthrough), &autoplay to start at once
+    autoplay: q.has('autoplay'),
+    onExit(result) {
+      handle = null;
+      stage.hidden = true;
+      ended.hidden = false;
+      document.getElementById('res').textContent = result ? JSON.stringify(result, null, 2) : 'No run finished.';
+    },
+  });
+  window.__trainerHandle = handle;
+}
+document.getElementById('again').addEventListener('click', open);
+window.__openTrainer = open;
+open();
+</script>
+</body>
+</html>

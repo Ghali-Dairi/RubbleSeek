@@ -1,0 +1,71 @@
+/* Command post mode: Apple Human Interface style (large titles, inset grouped lists, system colours).
+   Dark by default, like iOS at night on a rescue site. */
+body[data-theme="command"] {
+  --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e; --line: #38383a; --ink: #ffffff; --muted: #8e8e93;
+  --accent: #ff9f0a; --accent-ink: #000; --ok: #30d158; --hot: #ff453a; --cold: #0a84ff;
+  --head: -apple-system, "SF Pro Display", "Inter", "IBM Plex Sans", system-ui, sans-serif;
+  font-family: -apple-system, "SF Pro Text", "Inter", "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+body[data-theme="command"] .topbar { border-bottom-color: transparent; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); }
+body[data-theme="command"] .brand { font: 600 17px/1 var(--head); text-transform: none; letter-spacing: -0.02em; text-align: center; }
+body[data-theme="command"] .chip { background: var(--surface); border-color: transparent; font: 500 12px/1 var(--head); }
+
+.cp-entry { width: 100%; margin-top: 18px; display: grid; grid-template-columns: 44px 1fr 18px; gap: 12px; align-items: center; text-align: left;
+  padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.cp-entry-icon { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(160deg, #ffb340, #ff8a00); color: #000; }
+.cp-entry-icon svg { width: 24px; height: 24px; }
+.cp-entry .chev { color: var(--muted); }
+
+.cp-large { font: 700 34px/1.12 var(--head); letter-spacing: -0.025em; margin: 6px 0 10px; }
+.cp-sub { color: var(--muted); margin: -2px 0 16px; font-size: 15px; }
+.cp-head { display: flex; align-items: center; justify-content: space-between; }
+.cp-live { display: inline-flex; align-items: center; gap: 7px; font: 600 13px/1 var(--head); color: var(--ok); background: rgba(48,209,88,.14); padding: 7px 11px; border-radius: 99px; }
+.cp-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: cpPulse 1.6s ease-in-out infinite; }
+.cp-live.off { color: var(--hot); background: rgba(255,69,58,.14); } .cp-live.off i { background: var(--hot); animation: none; }
+@keyframes cpPulse { 50% { opacity: .35; } }
+
+.cp-group { background: var(--surface); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+.cp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 16px; position: relative; font-size: 16px; }
+.cp-row + .cp-row::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; height: 0.5px; background: var(--line); }
+.cp-row input { background: transparent; border: 0; text-align: right; color: var(--accent); font: 500 16px var(--head); outline: none; flex: 1; min-width: 0; }
+.cp-secondary { color: var(--muted); font-size: 14px; }
+.cp-section { font: 600 13px/1 var(--head); text-transform: uppercase; letter-spacing: .02em; color: var(--muted); margin: 22px 16px 8px; }
+.cp-btn { display: block; width: 100%; min-height: 50px; border-radius: 12px; border: 0; background: var(--surface); color: var(--accent); font: 600 17px var(--head); margin-bottom: 10px; }
+.cp-btn.primary { background: var(--accent); color: #000; }
+.cp-btn.plain { background: transparent; }
+.cp-foot { text-align: center; color: var(--hot); font-size: 14px; min-height: 20px; }
+
+.cp-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.cp-kpi { background: var(--surface); border-radius: 14px; padding: 14px; position: relative; overflow: hidden; }
+.cp-kpi .k { color: var(--muted); font: 500 13px var(--head); display: flex; align-items: center; gap: 6px; }
+.cp-kpi .k svg { width: 16px; height: 16px; }
+.cp-kpi .v { font: 700 32px/1.1 var(--head); letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.cp-kpi .v small { font-size: 15px; color: var(--muted); font-weight: 600; margin-left: 2px; }
+.cp-kpi.accent .v { color: var(--accent); } .cp-kpi.ok .v { color: var(--ok); } .cp-kpi.hot .v { color: var(--hot); }
+
+.cp-card { background: var(--surface); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.cp-card-title { font: 600 17px var(--head); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.cp-card-title span { font: 500 13px var(--head); color: var(--muted); }
+.cp-mapcard svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+.cp-big { font: 700 40px/1 var(--head); letter-spacing: -0.03em; }
+.cp-legend { display: flex; gap: 14px; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.cp-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+.cp-spot { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; }
+.cp-spot .pin { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font: 700 17px var(--head); color: #000; }
+.cp-spot .t { font: 600 16px var(--head); }
+.cp-spot .s { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.cp-pill { font: 600 12px/1 var(--head); padding: 6px 9px; border-radius: 99px; white-space: nowrap; }
+.cp-pill.st0 { background: rgba(255,69,58,.16); color: var(--hot); } .cp-pill.st1 { background: rgba(255,159,10,.16); color: var(--accent); } .cp-pill.st2 { background: rgba(48,209,88,.16); color: var(--ok); }
+.cp-spot .pin.st0 { background: var(--hot); } .cp-spot .pin.st1 { background: var(--accent); } .cp-spot .pin.st2 { background: var(--ok); }
+.cp-empty { padding: 26px 16px; text-align: center; color: var(--muted); }
+
+.cp-seg { display: flex; background: #1c1c1e; border-radius: 9px; padding: 2px; margin: 4px 0 16px; }
+.cp-seg button { flex: 1; border: 0; background: transparent; color: var(--ink); font: 500 13px var(--head); padding: 7px 4px; border-radius: 7px; transition: background .2s; }
+.cp-seg button.on { background: #636366; font-weight: 600; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+
+.cp-tabbar { background: rgba(22,22,24,.82) !important; backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid #38383a !important; }
+body[data-theme="command"] .tab { font: 500 10px/1 var(--head); text-transform: none; letter-spacing: 0; gap: 4px; }
+body[data-theme="command"] .tab.active { background: transparent; color: var(--accent); }
+body[data-theme="command"] .tab svg { width: 25px; height: 25px; }

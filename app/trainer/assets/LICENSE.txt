@@ -1,0 +1,2 @@
+Concrete textures in this folder: Poly Haven "concrete_floor_worn_001" (https://polyhaven.com), licence CC0.
+Copied from cad/assets_web/ (2k originals) and downscaled to 1024 px for the Field Trainer.

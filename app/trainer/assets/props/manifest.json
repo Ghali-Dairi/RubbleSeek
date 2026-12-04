@@ -1,0 +1,62 @@
+{
+ "units": "metres",
+ "up": "Y (glTF) / Z (Blender)",
+ "attach": "parent to bone Prop_R or Prop_L with identity local transform",
+ "items": [
+  {
+   "name": "seeker",
+   "files": [
+    "seeker.glb"
+   ],
+   "triangles": 376,
+   "size_m": [
+    0.1428,
+    0.0804,
+    0.139
+   ],
+   "pivot": "grip: centre of the case bottom (sits on the palm); +Z lid/screen normal; -Y top of the screen",
+   "collider": "box 0.126x0.080x0.049 + antenna",
+   "material_slots": [
+    "seeker",
+    "oled_screen"
+   ]
+  },
+  {
+   "name": "phone",
+   "files": [
+    "phone.glb"
+   ],
+   "triangles": 90,
+   "size_m": [
+    0.072,
+    0.15,
+    0.0097
+   ],
+   "pivot": "centre of the back face; +Z screen normal; -Y top of the screen",
+   "collider": "box 0.072x0.150x0.008",
+   "material_slots": [
+    "phone_body",
+    "screen",
+    "phone_lens"
+   ]
+  },
+  {
+   "name": "marker_flag",
+   "files": [
+    "marker_flag.glb"
+   ],
+   "triangles": 42,
+   "size_m": [
+    0.194,
+    0.0069,
+    0.6
+   ],
+   "pivot": "tip of the pole on the ground; +Z up; flag points +X",
+   "collider": "capsule r 0.02 h 0.60",
+   "material_slots": [
+    "pole",
+    "flag"
+   ]
+  }
+ ]
+}

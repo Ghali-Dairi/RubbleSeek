@@ -1,0 +1,21 @@
+{
+  "appId": "ma.uir.rubbleseek",
+  "appName": "RubbleSeek",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Looking for RubbleSeek seekers\u2026",
+        "cancel": "Cancel",
+        "availableDevices": "Seekers nearby",
+        "noDeviceFound": "No seeker found \u2014 is it powered?"
+      }
+    },
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

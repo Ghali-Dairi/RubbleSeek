@@ -1,0 +1,618 @@
+[
+  {
+    "type": "tab",
+    "label": "RubbleSeek command post",
+    "disabled": false,
+    "info": "Polls the command post (or the simulator) every 2 s and drives Dashboard 2.0 at /dashboard.",
+    "id": "rs0001"
+  },
+  {
+    "type": "ui-base",
+    "name": "RubbleSeek",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "showPageTitle": true,
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "id": "rs0002"
+  },
+  {
+    "type": "ui-theme",
+    "name": "Rescue (dark)",
+    "colors": {
+      "surface": "#121719",
+      "primary": "#ffb020",
+      "bgPage": "#0a0d0e",
+      "groupBg": "#121719",
+      "groupOutline": "#1d2529"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "12px",
+      "widgetGap": "12px"
+    },
+    "id": "rs0003"
+  },
+  {
+    "type": "ui-page",
+    "name": "Command post",
+    "ui": "rs0002",
+    "path": "/command-post",
+    "icon": "radar",
+    "layout": "grid",
+    "theme": "rs0003",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "id": "rs0004"
+  },
+  {
+    "type": "ui-group",
+    "name": "Overview",
+    "page": "rs0004",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "id": "rs0005"
+  },
+  {
+    "type": "ui-group",
+    "name": "Site sketch (relative GPS)",
+    "page": "rs0004",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "id": "rs0006"
+  },
+  {
+    "type": "ui-group",
+    "name": "Spots",
+    "page": "rs0004",
+    "width": "6",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "id": "rs0007"
+  },
+  {
+    "type": "ui-group",
+    "name": "LoRa link (RQ5)",
+    "page": "rs0004",
+    "width": "12",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "id": "rs0008"
+  },
+  {
+    "type": "ui-group",
+    "name": "Data source",
+    "page": "rs0004",
+    "width": "12",
+    "height": "1",
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "id": "rs0009"
+  },
+  {
+    "type": "inject",
+    "name": "every 2 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "rs0011"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0010"
+  },
+  {
+    "type": "function",
+    "name": "live or simulated?",
+    "func": "const live = flow.get('source') === 'live';\nnode.status({ fill: live ? 'green' : 'yellow', shape: 'dot', text: live ? 'live: ' + (env.get('CP_URL') || 'http://192.168.4.1/api/state') : 'simulation' });\nreturn live ? [msg, null] : [null, msg];",
+    "outputs": 2,
+    "x": 330,
+    "y": 100,
+    "wires": [
+      [
+        "rs0012"
+      ],
+      [
+        "rs0015"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0011"
+  },
+  {
+    "type": "http request",
+    "name": "GET command post /api/state",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "${CP_URL}",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 600,
+    "y": 80,
+    "wires": [
+      [
+        "rs0016"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0012"
+  },
+  {
+    "type": "catch",
+    "name": "command post unreachable",
+    "scope": [
+      "rs0012"
+    ],
+    "uncaught": false,
+    "x": 600,
+    "y": 40,
+    "wires": [
+      [
+        "rs0014"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0013"
+  },
+  {
+    "type": "function",
+    "name": "offline status",
+    "func": "node.status({ fill: 'red', shape: 'ring', text: 'command post unreachable' });\nreturn { payload: 'OFFLINE: join the Wi-Fi \\\"RubbleSeek-CP\\\" or switch to simulation', topic: 'offline' };",
+    "outputs": 1,
+    "x": 860,
+    "y": 40,
+    "wires": [
+      [
+        "rs0024"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0014"
+  },
+  {
+    "type": "function",
+    "name": "simulated command post",
+    "func": "// Same JSON as firmware/command_post /api/state, so every widget is tested before the hardware exists.\nconst s = context.get('s') || { t0: Date.now(), rx: 0, lost: 0, spots: [], seq: 0, rssi: -88 };\nconst up = (Date.now() - s.t0) / 1000;\ns.rssi = Math.max(-120, Math.min(-60, s.rssi + (Math.random() - 0.5) * 3));\nif (Math.random() < 0.35) {                       // a packet arrives (find or status update)\n  if (Math.random() < 0.08) s.lost++;             // simulated loss -> sequence gap\n  s.rx++;\n  if (s.spots.length < 9 && Math.random() < 0.35) {\n    const id = s.spots.length + 1;\n    s.spots.unshift({ seeker: 1, spot: id, status: 0, phones: 1 + Math.floor(Math.random() * 4), rssi: -50 - Math.floor(Math.random() * 30),\n                      lat: 31.0628 + (Math.random() - 0.5) * 0.0004, lon: -8.3802 + (Math.random() - 0.5) * 0.0005, born: Date.now() });\n  } else if (s.spots.length) {\n    const sp = s.spots[Math.floor(Math.random() * s.spots.length)];\n    sp.status = Math.min(2, sp.status + (Math.random() < 0.4 ? 1 : 0));\n  }\n}\ncontext.set('s', s);\nconst now = Date.now();\nmsg.payload = {\n  uptime: Math.round(up), rx: s.rx, dups: 0, lastRssi: Math.round(s.rssi), lastSnr: +(7 + (s.rssi + 90) / 6).toFixed(1),\n  pdr: s.rx + s.lost ? +(s.rx / (s.rx + s.lost)).toFixed(3) : -1,\n  spots: s.spots.map(p => ({ seeker: p.seeker, spot: p.spot, status: p.status, phones: p.phones, rssi: p.rssi, lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), age: Math.round((now - p.born) / 1000) })),\n  seekers: [{ id: 1, rx: s.rx, lost: s.lost, pdr: s.rx + s.lost ? +(s.rx / (s.rx + s.lost)).toFixed(3) : -1, rssi: Math.round(s.rssi), snr: +(7 + (s.rssi + 90) / 6).toFixed(1), age: 1 }]\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 600,
+    "y": 140,
+    "wires": [
+      [
+        "rs0016"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0015"
+  },
+  {
+    "type": "function",
+    "name": "state -> widgets",
+    "outputs": 9,
+    "func": "const d = msg.payload || {};\nif (typeof d !== 'object' || !Array.isArray(d.spots)) return null;\nconst ST = ['DIG HERE', 'TEAM ON SITE', 'FOUND'];\nconst phones = d.spots.reduce((a, s) => a + (s.phones || 0), 0);\nconst seen = context.get('seen') || [];\nconst fresh = d.spots.filter(s => !seen.includes(s.seeker + ':' + s.spot));\ncontext.set('seen', seen.concat(fresh.map(s => s.seeker + ':' + s.spot)).slice(-200));\nconst rows = d.spots.map(s => ({ Spot: s.spot, Seeker: 'S' + s.seeker, Phones: s.phones, 'Signal (dBm)': s.rssi, Status: ST[s.status] || '?',\n  Position: s.lat ? s.lat.toFixed(5) + ', ' + s.lon.toFixed(5) : 'no GPS', 'Age': s.age < 60 ? s.age + ' s' : Math.round(s.age / 60) + ' min' }));\nconst csv = [new Date().toISOString(), d.rx, d.pdr, d.lastRssi, d.lastSnr, d.spots.length, phones].join(',');\nreturn [\n  { payload: d.spots.length, topic: 'spots' },\n  { payload: phones, topic: 'phones' },\n  { payload: d.rx, topic: 'rx' },\n  { payload: d.pdr >= 0 ? Math.round(d.pdr * 100) : 0 },\n  [{ topic: 'LoRa RSSI (dBm)', payload: d.lastRssi }, { topic: 'SNR (dB)', payload: d.lastSnr }],\n  { payload: rows },\n  { payload: d.spots },\n  fresh.length && seen.length ? { payload: 'New find: spot ' + fresh.map(s => s.spot).join(', ') + ' (' + fresh.map(s => s.phones + ' phone(s)').join(', ') + ')' } : null,\n  { payload: csv }\n];",
+    "x": 860,
+    "y": 120,
+    "wires": [
+      [
+        "rs0017"
+      ],
+      [
+        "rs0018"
+      ],
+      [
+        "rs0019"
+      ],
+      [
+        "rs0020"
+      ],
+      [
+        "rs0021"
+      ],
+      [
+        "rs0022"
+      ],
+      [
+        "rs0023"
+      ],
+      [
+        "rs0024"
+      ],
+      [
+        "rs0025"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0016"
+  },
+  {
+    "type": "ui-text",
+    "group": "rs0005",
+    "order": 1,
+    "width": "3",
+    "height": "1",
+    "name": "Spots",
+    "label": "Spots",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Barlow Condensed, Arial Narrow, sans-serif",
+    "fontSize": "34",
+    "color": "#eef2f3",
+    "wrapText": false,
+    "className": "",
+    "x": 1150,
+    "y": 80,
+    "z": "rs0001",
+    "id": "rs0017"
+  },
+  {
+    "type": "ui-text",
+    "group": "rs0005",
+    "order": 2,
+    "width": "3",
+    "height": "1",
+    "name": "Phones reported",
+    "label": "Phones reported",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Barlow Condensed, Arial Narrow, sans-serif",
+    "fontSize": "34",
+    "color": "#eef2f3",
+    "wrapText": false,
+    "className": "",
+    "x": 1150,
+    "y": 120,
+    "z": "rs0001",
+    "id": "rs0018"
+  },
+  {
+    "type": "ui-text",
+    "group": "rs0005",
+    "order": 3,
+    "width": "3",
+    "height": "1",
+    "name": "Packets received",
+    "label": "Packets received",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": true,
+    "font": "Barlow Condensed, Arial Narrow, sans-serif",
+    "fontSize": "34",
+    "color": "#eef2f3",
+    "wrapText": false,
+    "className": "",
+    "x": 1150,
+    "y": 160,
+    "z": "rs0001",
+    "id": "rs0019"
+  },
+  {
+    "type": "ui-gauge",
+    "name": "Delivery ratio",
+    "group": "rs0005",
+    "order": 4,
+    "width": "3",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Delivery ratio",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "%",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#ff6a3d"
+      },
+      {
+        "from": "80",
+        "color": "#ffb020"
+      },
+      {
+        "from": "95",
+        "color": "#5fd6a0"
+      }
+    ],
+    "min": "0",
+    "max": "100",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1150,
+    "y": 220,
+    "wires": [],
+    "z": "rs0001",
+    "id": "rs0020"
+  },
+  {
+    "type": "ui-chart",
+    "group": "rs0008",
+    "name": "LoRa link",
+    "label": "Last LoRa packet: RSSI and SNR",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#ffb020",
+      "#4aa3ff",
+      "#ff6a3d",
+      "#5fd6a0",
+      "#9fabb1",
+      "#eef2f3",
+      "#c9c4fb",
+      "#ffd27a",
+      "#8fd0ff"
+    ],
+    "textColor": [
+      "#9fabb1"
+    ],
+    "textColorDefault": false,
+    "gridColor": [
+      "#1d2529"
+    ],
+    "gridColorDefault": false,
+    "width": "12",
+    "height": "5",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1150,
+    "y": 280,
+    "wires": [
+      []
+    ],
+    "z": "rs0001",
+    "id": "rs0021"
+  },
+  {
+    "type": "ui-table",
+    "group": "rs0007",
+    "name": "Spots",
+    "label": "",
+    "order": 1,
+    "width": "6",
+    "height": "0",
+    "maxrows": 0,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": false,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 1150,
+    "y": 340,
+    "wires": [
+      []
+    ],
+    "z": "rs0001",
+    "id": "rs0022"
+  },
+  {
+    "type": "ui-template",
+    "group": "rs0006",
+    "page": "",
+    "ui": "",
+    "name": "Site sketch",
+    "order": 1,
+    "width": "6",
+    "height": "8",
+    "head": "",
+    "templateScope": "local",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "className": "",
+    "x": 1150,
+    "y": 400,
+    "wires": [
+      []
+    ],
+    "format": "<template>\n  <div class=\"rs-map\">\n    <svg viewBox=\"0 0 400 300\" width=\"100%\">\n      <rect width=\"400\" height=\"300\" rx=\"10\" fill=\"#0d1214\"/>\n      <line v-for=\"i in 7\" :key=\"'v'+i\" :x1=\"i*50\" y1=\"0\" :x2=\"i*50\" y2=\"300\" stroke=\"#1d2529\"/>\n      <line v-for=\"i in 5\" :key=\"'h'+i\" x1=\"0\" :y1=\"i*50\" x2=\"400\" :y2=\"i*50\" stroke=\"#1d2529\"/>\n      <text v-if=\"!pts.length\" x=\"200\" y=\"155\" fill=\"#9fabb1\" text-anchor=\"middle\" font-size=\"14\">waiting for GPS-tagged finds</text>\n      <g v-for=\"p in pts\" :key=\"p.spot\">\n        <circle :cx=\"p.x\" :cy=\"p.y\" r=\"20\" :fill=\"col[p.status]\" opacity=\".18\"/>\n        <circle :cx=\"p.x\" :cy=\"p.y\" r=\"11\" :fill=\"col[p.status]\"/>\n        <text :x=\"p.x\" :y=\"p.y+4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#000\">{{ p.spot }}</text>\n      </g>\n    </svg>\n    <div class=\"legend\"><span><i style=\"background:#ff6a3d\"></i>Dig here</span><span><i style=\"background:#ffb020\"></i>Team on site</span><span><i style=\"background:#5fd6a0\"></i>Found</span></div>\n  </div>\n</template>\n<script>\nexport default {\n  data () { return { col: ['#ff6a3d', '#ffb020', '#5fd6a0'] } },\n  computed: {\n    pts () {\n      const s = (this.msg && Array.isArray(this.msg.payload)) ? this.msg.payload.filter(p => p.lat || p.lon) : []\n      if (!s.length) return []\n      const la = s.map(p => p.lat), lo = s.map(p => p.lon)\n      const a = Math.min(...la), b = Math.max(...la), c = Math.min(...lo), d = Math.max(...lo)\n      return s.map(p => ({ spot: p.spot, status: p.status,\n        x: d === c ? 200 : 40 + (p.lon - c) / (d - c) * 320, y: b === a ? 150 : 260 - (p.lat - a) / (b - a) * 220 }))\n    }\n  }\n}\n</script>\n<style scoped>\n.rs-map .legend { display: flex; gap: 14px; margin-top: 8px; color: #9fabb1; font-size: 13px; }\n.rs-map .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }\n</style>",
+    "z": "rs0001",
+    "id": "rs0023"
+  },
+  {
+    "type": "ui-notification",
+    "ui": "rs0002",
+    "position": "top right",
+    "colorDefault": false,
+    "color": "#ffb020",
+    "displayTime": "5",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Close",
+    "allowConfirm": false,
+    "confirmText": "Confirm",
+    "raw": false,
+    "className": "",
+    "name": "New find / offline",
+    "x": 1150,
+    "y": 460,
+    "wires": [],
+    "z": "rs0001",
+    "id": "rs0024"
+  },
+  {
+    "type": "file",
+    "name": "RQ5 log (CSV)",
+    "filename": "rubbleseek_cp_log.csv",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 1140,
+    "y": 520,
+    "wires": [
+      []
+    ],
+    "z": "rs0001",
+    "id": "rs0025"
+  },
+  {
+    "type": "ui-switch",
+    "name": "Live command post",
+    "label": "Live command post (off = simulation)",
+    "group": "rs0009",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": "false",
+    "topic": "source",
+    "topicType": "str",
+    "style": "",
+    "className": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "live",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "#5fd6a0",
+    "offvalue": "sim",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "#9fabb1",
+    "x": 120,
+    "y": 200,
+    "wires": [
+      [
+        "rs0027"
+      ]
+    ],
+    "z": "rs0001",
+    "id": "rs0026"
+  },
+  {
+    "type": "change",
+    "name": "flow.source",
+    "rules": [
+      {
+        "t": "set",
+        "p": "source",
+        "pt": "flow",
+        "to": "payload",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "to": "",
+    "reg": false,
+    "x": 330,
+    "y": 200,
+    "wires": [
+      []
+    ],
+    "z": "rs0001",
+    "id": "rs0027",
+    "from": ""
+  }
+]

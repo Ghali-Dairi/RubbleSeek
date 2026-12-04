@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S5 OLED Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Virtual 0.96" SSD1306 for the RubbleSeek S5 handheld. Live = real ESP32 frames over Web Serial; Demo = same drawing code in JS. */
+:root {
+  color-scheme: dark;
+  --ground: #0a0d0e; --surface: #121719; --raise: #182023; --line: #1d2529; --line-strong: #2c383d;
+  --ink: #eef2f3; --muted: #9fabb1; --amber: #ffb020; --hot: #ff6a3d; --cold: #4aa3ff; --ok: #5fd6a0;
+  --lid: #22272c; --pixel: #e6f3ff;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 400 15px/1.5 var(--body); }
+body { padding-inline: 20px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 24px 40px; display: grid; gap: 22px; }
+header { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+h1 { font: 700 2.2rem/1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: 0; }
+.eyebrow { font: 500 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 6px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; padding: 3px; }
+.seg button { background: none; border: 0; color: var(--muted); font: 600 .9rem var(--body); padding: 8px 16px; border-radius: 8px; cursor: pointer; }
+.seg button.on { background: var(--amber); color: var(--ground); }
+.pill { font: 500 .78rem var(--mono); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.pill.live::before { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.pill.demo::before { background: var(--amber); }
+.pill.err::before { background: var(--hot); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+/* the lid */
+.lid-stage { display: grid; gap: 12px; }
+.lid { position: relative; aspect-ratio: 126 / 80; width: 100%; background: linear-gradient(160deg, #2b3137, var(--lid) 55%, #1b1f23); border-radius: 5.5% / 8.7%; box-shadow: inset 0 1px 0 #3a424a, 0 20px 40px #0008; }
+.screw { position: absolute; width: 3.4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9dde0, #7d858b 60%, #4a5056); }
+.screw::after { content: ""; position: absolute; inset: 32%; background: #2a2f34; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.oled-window { position: absolute; left: 9.5%; top: 18%; width: 47%; aspect-ratio: 2 / 1; background: #030405; border-radius: 4px; box-shadow: inset 0 0 0 2px #0b0e10, 0 0 0 3px #15191c; overflow: hidden; }
+.oled-window canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.oled-window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #ffffff12, transparent 40%); pointer-events: none; }
+.led { position: absolute; left: 10%; top: 72%; width: 4%; aspect-ratio: 1; border-radius: 50%; background: #4a1512; box-shadow: inset 0 1px 2px #000; }
+.led.on { background: #ff3b30; box-shadow: 0 0 14px #ff3b30, 0 0 4px #ff8a80; }
+.logo { position: absolute; left: 22%; top: 70%; font: 700 clamp(.9rem, 2.4vw, 1.5rem) var(--display); letter-spacing: .22em; color: #15191c; text-shadow: 0 1px 0 #3a424a; }
+.mark { position: absolute; left: 70%; top: 18%; width: 15%; aspect-ratio: 1; border-radius: 50%; border: 0; cursor: pointer; background: radial-gradient(circle at 40% 35%, #ff7a6e, #d23b3b 55%, #9e2626); box-shadow: 0 0 0 5px #191d21, 0 0 0 6px #333a40, 0 6px 10px #0009; transition: transform .08s; }
+.mark:active, .mark.down { transform: scale(.94); box-shadow: 0 0 0 5px #191d21, 0 0 0 6px #333a40, 0 2px 4px #0009; }
+.mark.held { background: radial-gradient(circle at 40% 35%, #ffc36e, #ff8a1f 55%, #b85d10); }
+.grille { position: absolute; left: 73.5%; top: 63%; width: 8%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18%; }
+.grille i { border-radius: 50%; background: #0c0e10; box-shadow: inset 0 1px 1px #000; }
+.grille.beep i { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+.hint { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.hint kbd { font: 500 .78rem var(--mono); border: 1px solid var(--line-strong); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
+.readout { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.readout div { padding: 10px 12px 10px 0; display: grid; gap: 2px; }
+.readout dt { font: 500 .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.readout dd { margin: 0; font: 500 1rem var(--mono); font-variant-numeric: tabular-nums; }
+
+/* panel */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; min-width: 0; }
+.panel h2 { font: 700 1.2rem var(--display); text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+.panel p { margin: 0; color: var(--muted); font-size: .9rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { background: var(--raise); color: var(--ink); border: 1px solid var(--line-strong); font: 600 .88rem var(--body); padding: 9px 14px; border-radius: 9px; cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--amber); color: var(--ground); border-color: var(--amber); }
+.btn.on { border-color: var(--amber); color: var(--amber); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.chip { font: 500 .8rem var(--mono); padding: 6px 10px; border-radius: 7px; background: var(--raise); border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--amber); }
+form { display: flex; gap: 8px; }
+input[type=text] { flex: 1; min-width: 0; background: var(--ground); border: 1px solid var(--line-strong); border-radius: 9px; color: var(--ink); font: 400 .9rem var(--mono); padding: 9px 12px; }
+.console { height: 300px; overflow: auto; background: #060809; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 400 .78rem/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; color: #c9d3d7; }
+.console .me { color: var(--amber); }
+.console .ok { color: var(--ok); }
+.console .bad { color: var(--hot); }
+.console .sys { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.hears { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; }
+.hears-head { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: baseline; justify-content: space-between; }
+.hears h2 { font: 700 1.2rem var(--display); text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+.hears .upd { font: 400 .78rem var(--mono); color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.tiles div { background: var(--raise); padding: 10px 12px; display: grid; gap: 2px; }
+.tiles dt { font: 500 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tiles dd { margin: 0; font: 600 1.25rem var(--mono); font-variant-numeric: tabular-nums; }
+.tiles dd.bad { color: var(--hot); } .tiles dd.good { color: var(--ok); }
+.devs { overflow-x: auto; }
+.devs table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.devs th { text-align: left; font: 500 .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line-strong); }
+.devs td { padding: 7px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: middle; }
+.devs tr.tracked td { background: #ffb02014; }
+.devs .id { font: 700 1.1rem var(--display); letter-spacing: .04em; }
+.devs .mono { font: 400 .82rem var(--mono); }
+.bar { position: relative; height: 8px; width: 160px; max-width: 30vw; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+.tag { font: 500 .7rem var(--mono); padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap; }
+.tag.ble { color: var(--cold); border-color: #4aa3ff55; } .tag.wifi { color: var(--amber); border-color: #ffb02055; } .tag.fm { color: var(--ok); border-color: #5fd6a055; }
+.empty { color: var(--muted); font-size: .9rem; padding: 10px 0; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .readout { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">RubbleSeek · handheld S5 · SSD1306 128 × 64</p>
+      <h1>S5 OLED simulator</h1>
+    </div>
+    <div class="row">
+      <div class="seg" role="tablist" aria-label="Frame source">
+        <button id="srcLive" class="on" type="button">Live ESP32</button>
+        <button id="srcDemo" type="button">Demo, no board</button>
+      </div>
+      <span id="status" class="pill">not connected</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="lid-stage" aria-label="Handheld lid">
+      <div class="lid">
+        <span class="screw" style="left:2.6%;top:4.2%"></span><span class="screw" style="right:2.6%;top:4.2%"></span>
+        <span class="screw" style="left:2.6%;bottom:4.2%"></span><span class="screw" style="right:2.6%;bottom:4.2%"></span>
+        <div class="oled-window"><canvas id="oled" width="512" height="256" aria-label="OLED screen"></canvas></div>
+        <span id="led" class="led" title="LED G2"></span>
+        <span class="logo">RUBBLESEEK</span>
+        <button id="mark" class="mark" type="button" aria-label="MARK button"></button>
+        <div id="grille" class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hint"><span>MARK: click = short press, hold 1.5 s = long press</span><span><kbd>Space</kbd> works too</span><span>Scan → short: track closest · Track → short: mark find, long: stop</span></div>
+      <dl class="readout">
+        <div><dt>Source</dt><dd id="rSrc">—</dd></div>
+        <div><dt>Frames/s</dt><dd id="rFps">0</dd></div>
+        <div><dt>Last beep</dt><dd id="rBeep">—</dd></div>
+        <div><dt>Laptop sound</dt><dd><button id="sound" class="chip" type="button">off</button></dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" id="livePanel" aria-label="Live ESP32">
+      <div class="row" style="justify-content:space-between"><h2>Live from your ESP32</h2><button id="connect" class="btn primary" type="button">Connect ESP32</button></div>
+      <p>Plug the ESP32 in with a USB-A to USB-C cable, close the PlatformIO serial monitor (only one program can use the port), then connect. The page sends <code>oled on</code> and draws every frame the firmware renders. Works in Chrome or Edge.</p>
+      <div class="row" aria-label="Quick commands">
+        <button class="chip" data-cmd="x" type="button">x self-test</button>
+        <button class="chip" data-cmd="s" type="button">s status</button>
+        <button class="chip" data-cmd="d" type="button">d devices</button>
+        <button class="chip" data-cmd="k" type="button">k stop</button>
+        <button class="chip" data-cmd="mute" type="button">mute</button>
+        <button class="chip" data-cmd="unmute" type="button">unmute</button>
+        <button class="chip" data-cmd="sweep" type="button">sweep</button>
+        <button class="chip" data-cmd="mode rescue" type="button">rescue</button>
+        <button class="chip" data-cmd="h" type="button">h help</button>
+      </div>
+      <form id="cmdForm"><input id="cmd" type="text" placeholder="command, e.g. k A or t brick_30cm" autocomplete="off" aria-label="Serial command"><button class="btn" type="submit">Send</button></form>
+      <div id="console" class="console" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="demoPanel" hidden aria-label="Demo">
+      <h2>Demo, no board needed</h2>
+      <p>Three simulated phones under rubble. The screens use the same layout, font and maths as the firmware (distance range, FAR→NEAR level, 5 s hotter/colder windows, beep pitch and rate).</p>
+      <div class="row" aria-label="Rescuer movement">
+        <button id="dCloser" class="btn" type="button">Walk closer</button>
+        <button id="dAway" class="btn" type="button">Walk away</button>
+        <button id="dAuto" class="btn on" type="button">Auto search</button>
+      </div>
+      <div class="row">
+        <button id="dPair" class="btn" type="button">Show pairing passkey</button>
+        <button id="dExam" class="btn" type="button">Exam screen</button>
+        <button id="dMute" class="btn" type="button">Mute buzzer</button>
+      </div>
+      <dl class="readout" style="grid-template-columns:repeat(3,1fr)">
+        <div><dt>Target distance</dt><dd id="dDist">—</dd></div>
+        <div><dt>RSSI</dt><dd id="dRssi">—</dd></div>
+        <div><dt>Screen</dt><dd id="dScreen">—</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="hears" id="hears" aria-label="What the seeker hears">
+    <div class="hears-head"><h2>What it hears</h2><span class="upd" id="hUpd">waiting for the ESP32…</span></div>
+    <dl class="tiles">
+      <div><dt>Phones (fingerprinted)</dt><dd id="tDev">—</dd></div>
+      <div><dt>Raw addresses</dt><dd id="tNaive">—</dd></div>
+      <div><dt>Wi-Fi probes</dt><dd id="tWifi">—</dd></div>
+      <div><dt>BLE adverts</dt><dd id="tBle">—</dd></div>
+      <div><dt>Find My</dt><dd id="tFm">—</dd></div>
+      <div><dt>Wi-Fi channel</dt><dd id="tCh">—</dd></div>
+      <div><dt>GPS</dt><dd id="tGps">—</dd></div>
+      <div><dt>SD log</dt><dd id="tSd">—</dd></div>
+      <div><dt>LoRa</dt><dd id="tLora">—</dd></div>
+      <div><dt>State</dt><dd id="tState">—</dd></div>
+    </dl>
+    <div class="devs">
+      <table>
+        <thead><tr><th>ID</th><th>Heard on</th><th>Signal</th><th>Smoothed</th><th>Addresses</th><th>Hits</th><th>Last heard</th><th></th></tr></thead>
+        <tbody id="devRows"><tr><td colspan="8" class="empty">No devices yet. The list refreshes every 2.5 s.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="upd">IDs are short labels made by the seeker; it never shows or stores real MAC addresses, network names or contents. Test only with your own phones and volunteers who agreed.</p>
+  </section>
+</div>
+
+<script src="font.js"></script>
+<script>
+"use strict";
+const W = 128, H = 64;
+
+// ---------- Adafruit GFX port (1-bit canvas, classic 5x7 font) ----------
+class Gfx {
+  constructor() { this.px = new Uint8Array(W * H); this.cx = 0; this.cy = 0; this.size = 1; this.color = 1; }
+  fillScreen(c) { this.px.fill(c); }
+  pixel(x, y, c) { if (x >= 0 && x < W && y >= 0 && y < H) this.px[y * W + x] = c; }
+  fillRect(x, y, w, h, c) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.pixel(i, j, c); }
+  hline(x, y, w, c) { this.fillRect(x, y, w, 1, c); }
+  vline(x, y, h, c) { this.fillRect(x, y, 1, h, c); }
+  drawRect(x, y, w, h, c) { this.hline(x, y, w, c); this.hline(x, y + h - 1, w, c); this.vline(x, y, h, c); this.vline(x + w - 1, y, h, c); }
+  circleHelper(x0, y0, r, corner, c) {
+    let f = 1 - r, ddx = 1, ddy = -2 * r, x = 0, y = r;
+    while (x < y) {
+      if (f >= 0) { y--; ddy += 2; f += ddy; }
+      x++; ddx += 2; f += ddx;
+      if (corner & 4) { this.pixel(x0 + x, y0 + y, c); this.pixel(x0 + y, y0 + x, c); }
+      if (corner & 2) { this.pixel(x0 + x, y0 - y, c); this.pixel(x0 + y, y0 - x, c); }
+      if (corner & 8) { this.pixel(x0 - y, y0 + x, c); this.pixel(x0 - x, y0 + y, c); }
+      if (corner & 1) { this.pixel(x0 - y, y0 - x, c); this.pixel(x0 - x, y0 - y, c); }
+    }
+  }
+  drawRoundRect(x, y, w, h, r, c) {
+    this.hline(x + r, y, w - 2 * r, c); this.hline(x + r, y + h - 1, w - 2 * r, c);
+    this.vline(x, y + r, h - 2 * r, c); this.vline(x + w - 1, y + r, h - 2 * r, c);
+    this.circleHelper(x + r, y + r, r, 1, c); this.circleHelper(x + w - r - 1, y + r, r, 2, c);
+    this.circleHelper(x + w - r - 1, y + h - r - 1, r, 4, c); this.circleHelper(x + r, y + h - r - 1, r, 8, c);
+  }
+  fillTriangle(x0, y0, x1, y1, x2, y2, c) {
+    let a, b, y, last;
+    if (y0 > y1) { [y0, y1] = [y1, y0]; [x0, x1] = [x1, x0]; }
+    if (y1 > y2) { [y2, y1] = [y1, y2]; [x2, x1] = [x1, x2]; }
+    if (y0 > y1) { [y0, y1] = [y1, y0]; [x0, x1] = [x1, x0]; }
+    if (y0 === y2) { a = b = x0; if (x1 < a) a = x1; else if (x1 > b) b = x1; if (x2 < a) a = x2; else if (x2 > b) b = x2; this.hline(a, y0, b - a + 1, c); return; }
+    const dx01 = x1 - x0, dy01 = y1 - y0, dx02 = x2 - x0, dy02 = y2 - y0, dx12 = x2 - x1, dy12 = y2 - y1;
+    let sa = 0, sb = 0;
+    last = y1 === y2 ? y1 : y1 - 1;
+    for (y = y0; y <= last; y++) { a = x0 + Math.trunc(sa / dy01); b = x0 + Math.trunc(sb / dy02); sa += dx01; sb += dx02; if (a > b) [a, b] = [b, a]; this.hline(a, y, b - a + 1, c); }
+    sa = dx12 * (y - y1); sb = dx02 * (y - y0);
+    for (; y <= y2; y++) { a = x1 + Math.trunc(sa / dy12); b = x0 + Math.trunc(sb / dy02); sa += dx12; sb += dx02; if (a > b) [a, b] = [b, a]; this.hline(a, y, b - a + 1, c); }
+  }
+  setCursor(x, y) { this.cx = x; this.cy = y; }
+  setTextSize(s) { this.size = s; }
+  setTextColor(c) { this.color = c; }
+  print(v) {
+    for (const ch of String(v)) {
+      if (ch === "\n") { this.cx = 0; this.cy += this.size * 8; continue; }
+      if (this.cx + this.size * 6 > W) { this.cx = 0; this.cy += this.size * 8; }   // wrap like the canvas
+      const code = ch.charCodeAt(0) & 0xff, s = this.size;
+      for (let i = 0; i < 5; i++) {
+        let line = FONT[code * 5 + i];
+        for (let j = 0; j < 8; j++, line >>= 1) if (line & 1) this.fillRect(this.cx + i * s, this.cy + j * s, s, s, this.color);
+      }
+      this.cx += 6 * s;
+    }
+  }
+}
+
+// ---------- screens: line-for-line port of firmware/seeker/display.cpp renderOled() ----------
+const FW = "0.2.0";
+function header(g, m, title) {
+  g.fillRect(0, 0, 128, 11, 1); g.setTextColor(0); g.setTextSize(1);
+  g.setCursor(2, 2); g.print(title);
+  const st = `${m.gpsQ >= 2 ? "GPS" : "gps"} ${m.lora ? "LR" : "--"} ${m.radio}`;
+  g.setCursor(128 - 6 * st.length - 2, 2); g.print(st);
+  g.setTextColor(1);
+}
+function renderOled(g, m) {
+  g.fillScreen(0);
+  switch (m.screen) {
+    case "scan":
+      header(g, m, "SCAN");
+      g.setTextSize(3); g.setCursor(2, 16); g.print(m.devices);
+      g.setTextSize(1); g.setCursor(2, 42); g.print(m.devices === 1 ? "phone" : "phones");
+      g.setCursor(2, 54); g.print(`naive ${m.naive}`);
+      g.drawRoundRect(56, 15, 70, 46, 3, 1);
+      g.setCursor(61, 19); g.print("closest");
+      if (m.devices) { g.setTextSize(2); g.setCursor(61, 31); g.print(m.bestId); g.setTextSize(1); g.setCursor(61, 50); g.print(`${m.bestRssi}dBm`); }
+      else { g.setCursor(61, 35); g.print("listening"); }
+      if (m.findMy) { g.setCursor(98, 31); g.print("FM"); }
+      break;
+    case "track": {
+      header(g, m, `TRACK #${m.trackId}`);
+      g.setTextSize(2); g.setCursor(2, 15);
+      g.print(m.lost ? "LOST" : (m.trend > 0 ? "HOTTER" : (m.trend < 0 ? "COLDER" : "STEADY")));
+      g.setTextSize(1);
+      g.setCursor(2, 34); g.print(`${m.rssi}dBm  ~${m.dmin.toFixed(0)}-${m.dmax.toFixed(0)} m`);
+      g.drawRect(2, 45, 124, 10, 1);
+      g.fillRect(4, 47, Math.trunc(120 * m.level / 100), 6, 1);
+      g.setCursor(2, 56); g.print(m.muted ? "muted" : "FAR");
+      g.setCursor(104, 56); g.print("NEAR");
+      if (!m.lost && m.trend !== 0) {
+        const x = 112, y = 22;
+        if (m.trend > 0) g.fillTriangle(x, y - 8, x - 8, y + 6, x + 8, y + 6, 1);
+        else g.fillTriangle(x, y + 8, x - 8, y - 6, x + 8, y - 6, 1);
+      }
+      break;
+    }
+    case "found":
+      header(g, m, "FIND MARKED");
+      g.setTextSize(2); g.setCursor(2, 20); g.print(`SPOT ${m.spot}`);
+      g.setTextSize(1); g.setCursor(2, 46); g.print(m.foundMsg || "");
+      break;
+    case "passkey":
+      header(g, m, "PAIR PHONE");
+      g.setTextSize(1); g.setCursor(2, 18); g.print("Type this passkey:");
+      g.setTextSize(2); g.setCursor(28, 36); g.print(String(m.passkey).padStart(6, "0"));
+      break;
+    case "exam":
+      header(g, m, "EXAM"); g.setTextSize(1);
+      if (m.examState === 1) {
+        g.setCursor(2, 16); g.print("Learning the room");
+        g.setTextSize(2); g.setCursor(2, 30); g.print(`${Math.floor(m.examLeft / 60)}:${String(m.examLeft % 60).padStart(2, "0")}`);
+        g.setTextSize(1); g.setCursor(2, 54); g.print(`${m.examIgnored} ignored`);
+      } else {
+        g.setCursor(2, 16); g.print(`Active ${Math.floor(m.examElapsed / 60)}m  ${m.examSeekers}/4 seekers`);
+        g.setTextSize(3); g.setCursor(2, 30); g.print(m.examAlerts);
+        g.setTextSize(1); g.setCursor(40, 42); g.print("alerts");
+      }
+      break;
+    default:
+      g.setTextSize(2); g.setCursor(4, 16); g.print("RubbleSeek");
+      g.setTextSize(1); g.setCursor(4, 40); g.print("v" + FW);
+  }
+}
+
+// ---------- OLED panel renderer (pixel glow) ----------
+const cv = document.getElementById("oled"), ctx = cv.getContext("2d");
+const off = document.createElement("canvas"); off.width = 512; off.height = 256;
+const octx = off.getContext("2d");
+let frames = 0;
+function paint(px) {
+  octx.clearRect(0, 0, 512, 256);
+  octx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--pixel").trim() || "#e6f3ff";
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[y * W + x]) octx.fillRect(x * 4, y * 4, 3.5, 3.5);
+  ctx.fillStyle = "#030405"; ctx.fillRect(0, 0, 512, 256);
+  ctx.globalAlpha = .55; ctx.filter = "blur(3px)"; ctx.drawImage(off, 0, 0);
+  ctx.globalAlpha = 1; ctx.filter = "none"; ctx.drawImage(off, 0, 0);
+  frames++;
+}
+setInterval(() => { document.getElementById("rFps").textContent = frames; frames = 0; }, 1000);
+
+// ---------- buzzer (Web Audio) ----------
+let audio = null, soundOn = false;   // the real buzzer on the board makes the sound; the page only shows the beeps
+function beep(hz) {
+  document.getElementById("rBeep").textContent = hz + " Hz";
+  const gr = document.getElementById("grille"); gr.classList.add("beep"); setTimeout(() => gr.classList.remove("beep"), 90);
+  if (!soundOn) return;
+  try {
+    audio = audio || new AudioContext();
+    const o = audio.createOscillator(), v = audio.createGain();
+    o.type = "square"; o.frequency.value = hz; v.gain.value = 0.04;
+    o.connect(v).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.06);
+  } catch (e) { /* audio blocked until the first click */ }
+}
+document.getElementById("sound").addEventListener("click", e => { soundOn = !soundOn; e.target.textContent = soundOn ? "on" : "off"; });
+
+// ---------- console ----------
+const con = document.getElementById("console");
+function log(text, cls) {
+  const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; con.appendChild(d);
+  while (con.childElementCount > 500) con.firstChild.remove();
+  con.scrollTop = con.scrollHeight;
+}
+function setStatus(text, cls) { const s = document.getElementById("status"); s.textContent = text; s.className = "pill " + (cls || ""); }
+
+// ---------- LIVE: Web Serial ----------
+let port = null, writer = null, reading = false, bridge = false, bridgeUp = false;
+async function send(line, quiet) {
+  if (source === "demo") { if (!quiet) demoCommand(line); return; }
+  if (bridge) {
+    const r = await fetch("/cmd", { method: "POST", body: line }).catch(() => null);
+    if (!r || !r.ok) { if (!quiet) log("the bridge has no ESP32 right now", "bad"); return; }
+  } else {
+    if (!writer) { if (!quiet) log("not connected: press Connect ESP32", "bad"); return; }
+    await writer.write(new TextEncoder().encode(line + "\n"));
+  }
+  if (!quiet) log("> " + line, "me");
+}
+function liveReady() { return source === "live" && ((bridge && bridgeUp) || writer); }
+let statusShown = false;
+setInterval(() => { if (liveReady()) { send("d", true); setTimeout(() => { if (inDevices) { inDevices = false; renderDevices(); } }, 900); } }, 2500);
+setInterval(() => { if (liveReady()) send("s", true); }, 5000);
+function decodeFrame(b64) {
+  const bin = atob(b64); if (bin.length !== W * H / 8) return;
+  const px = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) px[y * W + x] = (bin.charCodeAt(y * 16 + (x >> 3)) >> (7 - (x & 7))) & 1;
+  if (source === "live") paint(px);
+}
+// ---------- "What it hears": parse STATUS and DEVICES lines ----------
+let devList = [], inDevices = false, tracked = null, lastDevAt = 0;
+const DEV_RE = /^\s+(\S+)\s+src=(\S+)\s+rssi=\s*(-?\d+)\s+raw=\s*(-?\d+)\s+addrs=\s*(\d+)\s+hits=\s*(\d+)\s+age=(\d+)s\s*(FINDMY)?/;
+function setTile(id, v, cls) { const e = document.getElementById(id); e.textContent = v; e.className = cls || ""; }
+function onStatus(line) {
+  const kv = {}; for (const m of line.matchAll(/(\w+)=(\S+)/g)) kv[m[1]] = m[2];
+  setTile("tDev", kv.devices ?? "—"); setTile("tNaive", kv.naive ?? "—");
+  setTile("tWifi", kv.wifi_probes ?? "—"); setTile("tBle", kv.ble_adv ?? "—"); setTile("tFm", kv.findmy ?? "—");
+  setTile("tCh", kv.ch ?? "—");
+  setTile("tGps", +kv.gps_q >= 2 ? `fix · ${kv.sats} sat` : `no fix`, +kv.gps_q >= 2 ? "good" : "");
+  setTile("tSd", kv.sd ?? "—", kv.sd === "ok" ? "good" : "bad");
+  setTile("tLora", kv.lora ?? "—", kv.lora === "missing" ? "bad" : "good");
+  setTile("tState", kv.state ?? "—");
+  if (kv.state && kv.state !== "track" && kv.state !== "found") tracked = null;
+}
+function rssiColor(r) { return r >= -55 ? "var(--hot)" : r >= -75 ? "var(--amber)" : "var(--cold)"; }
+function renderDevices() {
+  const tb = document.getElementById("devRows");
+  if (!devList.length) { tb.innerHTML = '<tr><td colspan="8" class="empty">Nothing heard yet.</td></tr>'; return; }
+  tb.textContent = "";
+  for (const d of devList) {
+    const tr = document.createElement("tr"); if (d.id === tracked) tr.className = "tracked";
+    const lvl = Math.max(3, Math.min(100, (d.rssi + 95) * 100 / 55));
+    const src = []; if (d.src.includes("W")) src.push('<span class="tag wifi">Wi-Fi</span>'); if (d.src.includes("B")) src.push('<span class="tag ble">BLE</span>'); if (d.fm) src.push('<span class="tag fm">Find My</span>');
+    tr.innerHTML = `<td class="id"></td><td>${src.join(" ")}</td><td><div class="bar"><i style="width:${lvl.toFixed(0)}%;background:${rssiColor(d.rssi)}"></i></div></td>` +
+      `<td class="mono">${d.rssi} dBm</td><td class="mono">${d.addrs}</td><td class="mono">${d.hits}</td><td class="mono">${d.age} s ago</td><td></td>`;
+    tr.firstChild.textContent = d.id;
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button";
+    b.textContent = d.id === tracked ? "Stop" : "Track";
+    b.addEventListener("click", () => { if (d.id === tracked) { tracked = null; send("k"); } else { tracked = d.id; send("k " + d.id); } renderDevices(); });
+    tr.lastChild.appendChild(b); tb.appendChild(tr);
+  }
+  document.getElementById("hUpd").textContent = "updated " + new Date().toLocaleTimeString();
+}
+function onLine(line) {
+  if (line.startsWith("#bridge")) {
+    bridgeUp = /connected/.test(line);
+    if (source === "live") { setStatus(bridgeUp ? "live · bridge" : "bridge: no ESP32", bridgeUp ? "live" : "err"); document.getElementById("rSrc").textContent = bridgeUp ? "ESP32" : "—"; }
+    log(line.slice(1), bridgeUp ? "ok" : "sys"); return;
+  }
+  if (line.startsWith("DEVICES ")) { inDevices = true; devList = []; return; }
+  if (inDevices) {
+    const m = DEV_RE.exec(line);
+    if (m) { devList.push({ id: m[1], src: m[2], rssi: +m[3], raw: +m[4], addrs: +m[5], hits: +m[6], age: +m[7], fm: !!m[8] }); return; }
+    inDevices = false; renderDevices();
+  }
+  if (line.startsWith("STATUS ")) { onStatus(line); if (!statusShown) return; statusShown = false; }
+  if (line.startsWith("@OLED ")) { decodeFrame(line.slice(6).trim()); return; }
+  if (line.startsWith("@BEEP ")) { if (source === "live") beep(parseInt(line.slice(6), 10)); return; }
+  if (/RubbleSeek seeker/.test(line)) setTimeout(() => send("oled on"), 400);   // board rebooted: re-enable the mirror
+  log(line, /OK|ok\b|SUCCESS|ack=yes/.test(line) ? "ok" : (/MISSING|error|fail/i.test(line) ? "bad" : ""));
+}
+async function readLoop() {
+  reading = true;
+  const dec = new TextDecoderStream(); const closed = port.readable.pipeTo(dec.writable).catch(() => {});
+  const reader = dec.readable.getReader(); let buf = "";
+  try {
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += value; let i;
+      while ((i = buf.indexOf("\n")) >= 0) { onLine(buf.slice(0, i).replace(/\r$/, "")); buf = buf.slice(i + 1); }
+    }
+  } catch (e) { log("serial: " + e.message, "bad"); }
+  reading = false; await closed;
+  setStatus("disconnected", "err"); writer = null; port = null;
+  document.getElementById("connect").textContent = "Connect ESP32";
+}
+document.getElementById("connect").addEventListener("click", async () => {
+  if (!("serial" in navigator)) { log("This browser has no Web Serial. Open the page in Chrome or Edge.", "bad"); setStatus("no Web Serial", "err"); return; }
+  if (port) { try { await send("oled off"); } catch (e) {} location.reload(); return; }
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    try { await port.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (e) {}
+    writer = port.writable.getWriter();
+    setStatus("live · 115200", "live"); document.getElementById("rSrc").textContent = "ESP32";
+    document.getElementById("connect").textContent = "Disconnect";
+    log("connected. Turning the OLED mirror on…", "sys");
+    readLoop();
+    setTimeout(() => send("oled on"), 300);
+  } catch (e) { log("could not open the port: " + e.message + " (is the PlatformIO monitor still open?)", "bad"); setStatus("port busy", "err"); port = null; }
+});
+document.getElementById("cmdForm").addEventListener("submit", e => { e.preventDefault(); const v = document.getElementById("cmd").value.trim(); if (v) { if (v === "s") statusShown = true; send(v); } document.getElementById("cmd").value = ""; });
+// Bridge (tools/oled_sim/bridge.py): connects by itself, no port picker needed.
+fetch("/bridge").then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return;
+  bridge = true; bridgeUp = !!j.open;
+  const c = document.getElementById("connect"); c.textContent = "Bridge active"; c.disabled = true;
+  const es = new EventSource("/events"); es.onmessage = e => onLine(e.data);
+  es.onerror = () => { bridgeUp = false; if (source === "live") setStatus("bridge stopped", "err"); };
+  if (source === "live") setStatus(bridgeUp ? "live · bridge" : "bridge: no ESP32", bridgeUp ? "live" : "err");
+}).catch(() => {});
+document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => { if (b.dataset.cmd === "s") statusShown = true; if (b.dataset.cmd === "k") tracked = null; send(b.dataset.cmd); }));
+
+// ---------- MARK button (click / hold / Space) ----------
+const mark = document.getElementById("mark");
+let downAt = 0, holdTimer = 0;
+function press() { if (downAt) return; downAt = performance.now(); mark.classList.add("down"); holdTimer = setTimeout(() => mark.classList.add("held"), 1500); if (audio && audio.state === "suspended") audio.resume(); }
+function release() {
+  if (!downAt) return;
+  const held = performance.now() - downAt; downAt = 0; clearTimeout(holdTimer);
+  mark.classList.remove("down", "held");
+  send(held >= 1500 ? "btn long" : "btn");
+}
+mark.addEventListener("pointerdown", e => { e.preventDefault(); press(); });
+window.addEventListener("pointerup", release);
+window.addEventListener("keydown", e => { if (e.code === "Space" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); press(); } });
+window.addEventListener("keyup", e => { if (e.code === "Space" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); release(); } });
+
+// ---------- DEMO: simulated seeker using the firmware's maths ----------
+const C = { RSSI_AT_1M: -50, N_LO: 2.0, N_HI: 3.5, MAP_MIN: -95, MAP_MAX: -40, WIN: 5000, THR: 2.0, LONG: 1500, BMIN: 400, BMAX: 2000 };
+const demo = {
+  t0: performance.now(), screen: "boot", phones: [{ id: "A", d: 7 }, { id: "B", d: 15 }, { id: "C", d: 24, fm: true }],
+  track: null, samples: [], spot: 0, foundUntil: 0, passUntil: 0, passkey: 0, exam: false, examT0: 0, muted: false, walk: "auto", lastBeep: 0,
+};
+const rssiAt = d => Math.round(C.RSSI_AT_1M - 10 * 2.7 * Math.log10(Math.max(d, 0.3)) + (Math.random() * 6 - 3));
+function demoCommand(line) {
+  log("> " + line, "me");
+  if (line === "btn" || line === "btn long") {
+    const long = line === "btn long";
+    if (demo.screen === "scan") { const best = [...demo.phones].sort((a, b) => a.d - b.d)[0]; demo.track = best; demo.samples = []; demo.screen = "track"; log(`tracking ${best.id}`, "sys"); }
+    else if (demo.screen === "track") {
+      if (long) { demo.track = null; demo.screen = "scan"; log("tracking stopped (long press)", "sys"); }
+      else { demo.spot++; demo.screen = "found"; demo.foundUntil = performance.now() + 3000; log(`FIND spot=${demo.spot} queued for LoRa`, "ok"); }
+    }
+  } else if (line === "mute") demo.muted = true;
+  else if (line === "unmute") demo.muted = false;
+  else if (line === "k") { demo.track = null; demo.screen = "scan"; }
+}
+function demoTick() {
+  if (source !== "demo") return;
+  const now = performance.now();
+  // movement: the rescuer gets closer to / further from the tracked phone (others change a little)
+  const tgt = demo.track || demo.phones[0];
+  const step = demo.walk === "closer" ? -0.06 : demo.walk === "away" ? 0.06 : Math.sin((now - demo.t0) / 9000) * 0.07 - 0.015;
+  tgt.d = Math.min(30, Math.max(0.4, tgt.d + step));
+  if (demo.walk === "auto" && tgt.d <= 0.45) tgt.d = 12;
+  for (const p of demo.phones) if (p !== tgt) p.d = Math.min(30, Math.max(2, p.d + (Math.random() - 0.5) * 0.05));
+  for (const p of demo.phones) p.rssi = rssiAt(p.d);
+
+  if (demo.screen === "boot" && now - demo.t0 > 1800) demo.screen = "scan";
+  if (demo.screen === "found" && now > demo.foundUntil) demo.screen = "track";
+  let screen = demo.screen;
+  if (demo.passUntil > now) screen = "passkey";
+  if (demo.exam) screen = "exam";
+
+  const best = [...demo.phones].sort((a, b) => b.rssi - a.rssi)[0];
+  const m = { screen, gpsQ: 3, lora: true, radio: "S", devices: 3, naive: 7, bestId: best.id, bestRssi: best.rssi, findMy: 4, spot: demo.spot,
+    foundMsg: "sent to command post", passkey: demo.passkey, examState: 0, examLeft: 0, examIgnored: 0, examElapsed: 0, examSeekers: 3, examAlerts: 0 };
+  if (demo.exam) {
+    const el = Math.floor((now - demo.examT0) / 1000);
+    if (el < 300) { m.examState = 1; m.examLeft = 300 - el; m.examIgnored = Math.min(14, 3 + Math.floor(el / 9)); }
+    else { m.examState = 2; m.examElapsed = el - 300; m.examAlerts = Math.floor((el - 300) / 40); }
+  }
+  if (demo.track) {
+    const r = demo.track.rssi;
+    demo.samples.push({ t: now, r }); demo.samples = demo.samples.filter(s => now - s.t <= 2 * C.WIN);
+    const a = demo.samples.filter(s => now - s.t <= C.WIN), b = demo.samples.filter(s => now - s.t > C.WIN);
+    let trend = 0;
+    if (a.length >= 4 && b.length >= 4) { const d = a.reduce((s, x) => s + x.r, 0) / a.length - b.reduce((s, x) => s + x.r, 0) / b.length; trend = d > C.THR ? 1 : d < -C.THR ? -1 : 0; }
+    const loss = C.RSSI_AT_1M - r;
+    let dmax = Math.pow(10, loss / (10 * C.N_LO)), dmin = Math.pow(10, loss / (10 * C.N_HI));
+    dmin = Math.max(dmin, 0.1); dmax = Math.min(Math.max(dmax, dmin), 99);
+    const level = Math.max(0, Math.min(100, Math.trunc((r - C.MAP_MIN) * 100 / (C.MAP_MAX - C.MAP_MIN))));
+    Object.assign(m, { trackId: demo.track.id, rssi: r, trend, dmin, dmax, level, muted: demo.muted, lost: false });
+    if (screen === "track" && !demo.muted && now - demo.lastBeep >= 900 - level * 7) { demo.lastBeep = now; beep(Math.trunc(C.BMIN + (C.BMAX - C.BMIN) * level / 100)); }
+    document.getElementById("dRssi").textContent = r + " dBm";
+  } else document.getElementById("dRssi").textContent = best.rssi + " dBm (closest)";
+  document.getElementById("dDist").textContent = tgt.d.toFixed(1) + " m";
+  document.getElementById("dScreen").textContent = screen;
+  const g = new Gfx(); renderOled(g, m); paint(g.px);
+  document.getElementById("led").classList.toggle("on", Math.floor(now / 500) % 2 === 0);
+}
+setInterval(demoTick, 250);   // same 4 Hz UI rate as the firmware loop
+
+const walkBtns = { closer: "dCloser", away: "dAway", auto: "dAuto" };
+for (const [k, id] of Object.entries(walkBtns)) document.getElementById(id).addEventListener("click", () => {
+  demo.walk = k; for (const j of Object.values(walkBtns)) document.getElementById(j).classList.toggle("on", j === id);
+});
+document.getElementById("dPair").addEventListener("click", () => { demo.passkey = Math.floor(Math.random() * 1e6); demo.passUntil = performance.now() + 8000; log(`passkey ${String(demo.passkey).padStart(6, "0")} shown for 8 s`, "sys"); });
+document.getElementById("dExam").addEventListener("click", e => { demo.exam = !demo.exam; demo.examT0 = performance.now(); e.target.classList.toggle("on", demo.exam); e.target.textContent = demo.exam ? "Back to rescue" : "Exam screen"; });
+document.getElementById("dMute").addEventListener("click", e => { demo.muted = !demo.muted; e.target.classList.toggle("on", demo.muted); e.target.textContent = demo.muted ? "Unmute buzzer" : "Mute buzzer"; });
+
+// ---------- source switch ----------
+let source = "live";
+function setSource(s) {
+  source = s;
+  document.getElementById("srcLive").classList.toggle("on", s === "live");
+  document.getElementById("srcDemo").classList.toggle("on", s === "demo");
+  document.getElementById("livePanel").hidden = s !== "live";
+  document.getElementById("demoPanel").hidden = s !== "demo";
+  document.getElementById("hears").hidden = s === "demo";
+  document.getElementById("rSrc").textContent = s === "demo" ? "demo" : (port ? "ESP32" : "—");
+  if (s === "demo") { setStatus("demo", "demo"); demo.t0 = performance.now(); demo.screen = "boot"; }
+  else { setStatus(port ? "live · 115200" : "not connected", port ? "live" : ""); document.getElementById("led").classList.remove("on"); }
+}
+document.getElementById("srcLive").addEventListener("click", () => setSource("live"));
+document.getElementById("srcDemo").addEventListener("click", () => setSource("demo"));
+if (new URLSearchParams(location.search).has("demo")) setSource("demo");
+else { const g = new Gfx(); renderOled(g, { screen: "boot" }); paint(g.px); }
+</script>
+</body>
+</html>

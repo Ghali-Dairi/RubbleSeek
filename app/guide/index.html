@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d0e">
+<meta name="color-scheme" content="dark">
+<title>S5 Build · 3D guide</title>
+<meta name="description" content="Interactive 3D assembly guide for the RubbleSeek S5 handheld seeker, with wiring quizzes and a simulated self-test.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="guide.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-label="3D model of the S5 handheld. Drag to orbit, pinch or scroll to zoom, tap a part for details."></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="back" id="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>App</span></a>
+  <div class="brand">
+    <span class="eyebrow">RubbleSeek · S5</span>
+    <span class="name">Build guide <b>3D</b></span>
+  </div>
+  <div class="prog" aria-label="Build progress">
+    <span class="prog-num" id="progNum">0/12</span>
+    <span class="prog-bar"><i id="progBar"></i></span>
+  </div>
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="All steps" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div class="tools" id="tools" role="toolbar" aria-label="View tools">
+  <button class="tool" id="tXray" type="button" aria-pressed="false" title="X-ray: see-through case">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M8 14h3" opacity=".55"/></svg><span>X-ray</span></button>
+  <button class="tool on" id="tLabels" type="button" aria-pressed="true" title="Pin and part labels">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6-6h9v12h-9z"/><circle cx="14.5" cy="12" r="1.6"/></svg><span>Labels</span></button>
+  <label class="explode" title="Exploded view">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M9 6l3-3 3 3M9 18l3 3 3-3M5 12h14"/></svg>
+    <input id="explode" type="range" min="0" max="100" value="0" aria-label="Exploded view">
+  </label>
+  <button class="tool" id="tReset" type="button" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span>View</span></button>
+</div>
+
+<aside class="sheet" id="sheet" aria-label="Step instructions">
+  <div class="grab" id="grab"><i></i></div>
+  <div class="sheet-head" id="sheetHead">
+    <div class="stepno" id="stepNo">00</div>
+    <div class="sh-text">
+      <p class="eyebrow" id="stepEyebrow"></p>
+      <h1 id="stepTitle"></h1>
+    </div>
+    <span class="time" id="stepTime"></span>
+  </div>
+  <div class="sheet-body" id="sheetBody" tabindex="-1"></div>
+  <nav class="sheet-foot">
+    <button class="btn ghost" id="prevBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+    <button class="btn primary" id="nextBtn" type="button"><span id="nextLabel">Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+</aside>
+
+<section class="card" id="card" hidden aria-live="polite">
+  <header><div><p class="eyebrow" id="cardEyebrow">Part</p><h2 id="cardTitle"></h2></div>
+    <div class="card-act"><button class="btn sm" id="cardIsolate" type="button">Isolate</button>
+    <button class="iconbtn sm" id="cardClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
+  <p id="cardRole"></p>
+  <dl id="cardRows"></dl>
+  <ul id="cardWarn" class="warns"></ul>
+</section>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <header><div><p class="eyebrow">12 steps · <span id="menuTotal"></span></p><h2 id="menuTitle">Build steps</h2></div>
+      <button class="iconbtn" id="menuClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <ol id="menuList"></ol>
+    <button class="btn ghost sm" id="resetProg" type="button">Clear progress</button>
+  </div>
+</div>
+
+<div class="loader" id="loader"><div><p class="eyebrow">Loading the S5 model</p><div class="lbar"><i id="loadBar"></i></div><p class="lpct" id="loadPct">0 %</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;color:#eef2f3">This guide needs JavaScript. The printable version is docs/HANDHELD_MOUNTING.html.</p></noscript>
+<script type="module" src="guide.js"></script>
+</body>
+</html>

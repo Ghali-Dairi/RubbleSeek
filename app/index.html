@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181b">
+<title>RubbleSeek</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cp.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body data-theme="neutral">
+<div id="app">
+
+  <header class="topbar">
+    <h1 class="brand" id="brand">Rubble<b>Seek</b></h1>
+    <span class="chip" id="linkChip"><span class="dot"></span><span id="linkText">offline</span></span>
+    <button class="iconbtn hidden" id="menuBtn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= PAIR (neutral) ================= -->
+    <section class="screen active" id="s-pair">
+      <div class="hero">
+        <div class="stage3d only3d" aria-label="3D view of the RubbleSeek handheld seeker">
+          <canvas id="heroCanvas"></canvas>
+          <div class="tags"><span>BLE</span><span>Wi-Fi</span><span>LoRa</span></div>
+          <span class="hint">drag to turn</span>
+        </div>
+        <div class="scope fallback2d" aria-hidden="true">
+          <div class="scope-grid"></div>
+          <div class="scope-sweep"></div>
+        </div>
+        <p class="kicker">Search &amp; rescue · field kit</p>
+        <h2 class="h">Pair a seeker</h2>
+        <p class="sub">The seeker listens for the Bluetooth and Wi-Fi signals that phones keep sending, even under rubble. Pair it with this phone to start searching.</p>
+      </div>
+      <div class="card">
+        <ol class="steps">
+          <li><b style="color:var(--ink)">Power the seeker.</b> Its screen shows <span class="mono">SCAN</span>.</li>
+          <li><b style="color:var(--ink)">Tap Connect</b> and choose <span class="mono">RubbleSeek-S1</span>.</li>
+          <li><b style="color:var(--ink)">Type the passkey</b> from the seeker screen when your phone asks.</li>
+        </ol>
+        <div class="passkey" aria-hidden="true"><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span></div>
+        <p class="note" style="text-align:center;margin:6px 0 0">Bonded phones reconnect without the passkey.</p>
+      </div>
+      <button class="btn primary big block" id="connectBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+        Connect seeker
+      </button>
+      <button class="btn block" id="demoBtn" style="margin-top:10px">Try the demo (simulated seeker)</button>
+      <div class="warnbox hidden" id="bleWarn"></div>
+      <div class="tools">
+        <button class="tool" id="trainerBtn" style="--c:#ff6a3d">
+          <span class="pill">3D · GAME</span>
+          <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l5-9 4 5 3-4 6 8z"/><circle cx="15" cy="6" r="2.2"/></svg></span>
+          <b>Field trainer</b><span>Walk a collapsed site and find buried phones by hotter/colder.</span>
+        </button>
+        <button class="tool" id="guideBtn" style="--c:#4aa3ff">
+          <span class="pill">3D</span>
+          <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></span>
+          <b>Build guide</b><span>Assemble the handheld step by step, with wiring and self-test.</span>
+        </button>
+        <button class="tool wide" id="cpEntryBtn" style="--c:#5fd6a0">
+          <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M7 12l3-3 2 2 5-5"/></svg></span>
+          <span style="display:flex;flex-direction:column;gap:3px"><b>Command post</b><span>Team leader: live finds from every seeker over LoRa.</span></span>
+          <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MODE (neutral) ================= -->
+    <section class="screen" id="s-mode">
+      <h2 class="h">Choose a mode</h2>
+      <p class="sub">Same seeker, two jobs. Each mode has its own colours so they can never be confused.</p>
+      <button class="modecard rescue" data-mode="rescue">
+        <svg class="preview" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="150" fill="#0a0d0e"/>
+          <g fill="none" stroke="#1d2529"><circle cx="200" cy="150" r="40"/><circle cx="200" cy="150" r="80"/><circle cx="200" cy="150" r="120"/></g>
+          <path class="sw" d="M200 150 L330 40 A160 160 0 0 0 200 -10Z" fill="#ffb020" opacity=".14"/>
+          <circle cx="240" cy="98" r="7" fill="#ff6a3d"/><circle cx="150" cy="70" r="5" fill="#ffb020"/><circle cx="290" cy="60" r="4" fill="#4aa3ff"/>
+        </svg>
+        <div class="body"><h3>Rescue</h3><span class="go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span><p class="note" style="margin:0">Find phones of people trapped under rubble. Hotter/colder guidance, GPS finds sent over LoRa.</p></div>
+      </button>
+      <button class="modecard exam" data-mode="exam">
+        <svg class="preview" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="150" fill="#f4f5fb"/>
+          <rect x="70" y="18" width="260" height="114" rx="8" fill="#fff" stroke="#e1e3ef"/>
+          <g fill="#e1e3ef"><rect x="95" y="40" width="40" height="22" rx="4"/><rect x="155" y="40" width="40" height="22" rx="4"/><rect x="215" y="40" width="40" height="22" rx="4"/><rect x="275" y="40" width="40" height="22" rx="4"/><rect x="95" y="88" width="40" height="22" rx="4"/><rect x="155" y="88" width="40" height="22" rx="4"/><rect x="275" y="88" width="40" height="22" rx="4"/></g>
+          <rect x="215" y="88" width="40" height="22" rx="4" fill="#d62f6c" opacity=".85"/>
+          <g fill="#4b3fe0"><circle cx="76" cy="24" r="6"/><circle cx="324" cy="24" r="6"/><circle cx="76" cy="126" r="6"/><circle cx="324" cy="126" r="6"/></g>
+        </svg>
+        <div class="body"><h3>Exam</h3><span class="go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span><p class="note" style="margin:0">Learn the room, then alert the proctor to new phones. Alerts are a cue to look, never proof.</p></div>
+      </button>
+    </section>
+
+    <!-- ================= RESCUE · SCAN ================= -->
+    <section class="screen" id="s-scan">
+      <div class="telemetry" id="telemetry"></div>
+      <div class="insight" id="insight"></div>
+      <div class="card radar-wrap">
+        <div class="card-head"><span class="label">Sonar · signal strength rings</span><span class="note mono">tap a phone</span></div>
+        <div class="sonar only3d"><canvas id="sonarCanvas" aria-label="3D range sonar: tap a phone to track it"></canvas><div class="sonar-tags" id="sonarTags"></div></div>
+        <svg class="radar fallback2d" id="radar" viewBox="0 0 320 320" aria-label="Range radar"></svg>
+        <div class="sonar-foot"><div class="radar-count"><b id="radarCount">0</b><span id="radarLabel">phones</span></div>
+        <div class="radar-legend"><span><i style="background:#ff6a3d"></i>near</span><span><i style="background:#ffb020"></i>mid</span><span><i style="background:#4aa3ff"></i>far</span></div></div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px"><span class="label">Air activity</span><span class="note mono" id="radioMode">shared</span></div>
+        <div class="bars" id="airBars"></div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom:6px"><span class="label">Phones · closest first</span><span class="note mono" id="naiveNote"></span></div>
+        <ul class="devlist" id="devList"></ul>
+      </div>
+    </section>
+
+    <!-- ================= RESCUE · TRACK ================= -->
+    <section class="screen" id="s-track">
+      <div class="track-head"><div class="who"><i id="trackBadge">–</i><div><b id="trackTitle">Tracking</b><span id="trackSub">hotter / colder guidance</span></div></div><button class="btn" id="stopTrackBtn" style="min-height:38px;padding:0 14px">Stop</button></div>
+      <div class="simpanel hidden" id="simPanel">
+        <span class="label">Demo rescuer</span>
+        <button id="simCloser">Walk closer</button>
+        <button id="simAway">Walk away</button>
+        <button id="simAuto">Auto</button>
+      </div>
+      <div class="card instrument">
+        <div class="heat">
+          <canvas id="heatCanvas" class="only3d" aria-hidden="true"></canvas>
+          <svg class="gauge" id="gauge" viewBox="0 0 320 200" aria-label="Far to near gauge"></svg>
+          <div class="readout"><span class="lvl" id="lvlText">– %</span></div>
+        </div>
+        <div class="trend steady" id="trendText">STEADY</div>
+        <div class="range" id="rangeText">≈ – m</div>
+        <div class="note mono" id="rssiText" style="margin-top:4px">– dBm</div>
+        <div class="streak off" id="streak">▲ closing in</div>
+        <div class="feel">
+          <button class="toggle" id="hapticBtn" aria-pressed="true"><i></i>Haptics</button>
+          <button class="toggle" id="soundBtn" aria-pressed="false"><i></i>Phone beeps</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="row between"><span class="label">Signal · last 30 s</span><span class="note mono" id="chartRange"></span></div>
+        <svg class="chart" id="chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px"><span class="label">Search trail · last 10 steps</span><span class="note">older → newer</span></div>
+        <div class="trail" id="trail"></div>
+      </div>
+      <div class="card" id="sweepCard">
+        <div class="row between"><span class="label">Direction sweep</span><span class="note mono" id="sweepNote">body-shadow method</span></div>
+        <svg class="sweep-plot" id="sweepPlot" viewBox="0 0 260 260"></svg>
+        <p class="note" id="sweepText" style="margin:6px 0 10px">RSSI says how close, not which way. Hold the seeker flat against your chest and turn slowly in a full circle: your body blocks the signal when the phone is behind you, so the strongest heading points at it.</p>
+        <button class="btn block" id="sweepBtn">Start 360° sweep (10 s)</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="muteBtn">Mute</button>
+        <button class="btn markbtn" id="markBtn">Mark find</button>
+      </div>
+    </section>
+
+    <!-- ================= RESCUE · FINDS ================= -->
+    <section class="screen" id="s-finds">
+      <h2 class="h">Finds</h2>
+      <p class="sub">Each find is sent to the command post over LoRa with its GPS position.</p>
+      <div class="kpis" id="findKpis"></div>
+      <div class="card"><svg class="sketch" id="sketch" viewBox="0 0 400 260"></svg>
+        <div class="legend"><span><i style="background:var(--hot)"></i>Dig here</span><span><i style="background:var(--accent)"></i>Team on site</span><span><i style="background:var(--ok)"></i>Found</span></div>
+      </div>
+      <div class="card"><div id="spotList"></div></div>
+    </section>
+
+    <!-- ================= EXAM · LEARN THE ROOM ================= -->
+    <section class="screen" id="s-learn">
+      <div class="stepper" id="stepper"><div class="on"></div><div></div><div></div></div>
+      <h2 class="h" id="learnTitle">Set up the room</h2>
+      <p class="sub" id="learnSub">Place the seekers at the corners, then learn the room before students enter.</p>
+      <div class="card" id="learnSetup">
+        <div class="grid2">
+          <div class="field"><label class="label" for="roomInput">Room</label><input id="roomInput" value="B12" maxlength="12" autocomplete="off"></div>
+          <div class="field"><span class="label">Size (m)</span><div class="row"><input id="roomW" type="number" min="4" max="40" step="0.5" style="width:100%"><span class="muted">×</span><input id="roomH" type="number" min="4" max="40" step="0.5" style="width:100%"></div></div>
+        </div>
+        <span class="label">Layout</span>
+        <div class="seg" id="presetSeg"><button data-preset="grid">Grid</button><button data-preset="lecture">Lecture</button><button data-preset="ushape">U-shape</button><button data-preset="clusters">Islands</button></div>
+        <div class="row between" id="rcRow" style="margin:12px 0 4px">
+          <div class="row"><span class="label">Rows</span><button class="btn step" data-rc="rows:-1">−</button><b class="mono" id="rowsV">4</b><button class="btn step" data-rc="rows:1">+</button></div>
+          <div class="row"><span class="label">Tables / row</span><button class="btn step" data-rc="cols:-1">−</button><b class="mono" id="colsV">5</b><button class="btn step" data-rc="cols:1">+</button></div>
+        </div>
+        <svg class="roomplan editor" id="planSetup" viewBox="0 0 400 320"></svg>
+        <p class="note" style="margin:8px 0 0"><b style="color:var(--ink)">Drag S1–S4</b> to where the seekers really are (measure from the front-left corner). <b style="color:var(--ink)">Tap a table</b> to remove or restore it. Saved on this phone.</p>
+        <p class="note mono" id="seekerPos" style="margin:6px 0 0"></p>
+      </div>
+      <div class="card hidden" id="learnRun">
+        <div class="row" style="gap:16px;align-items:center">
+          <svg class="ring" id="ring" viewBox="0 0 170 170" style="width:120px;height:120px;margin:0"></svg>
+          <p class="note" style="margin:0"><b id="ignoredCount" style="color:var(--ink);font-size:20px">0</b><br>devices learned and ignored</p>
+        </div>
+      </div>
+      <div class="card hidden" id="calibCard">
+        <div class="row between"><span class="label">Calibrate tables (recommended)</span><span class="chip" id="calibCount">0/0</span></div>
+        <p class="note" style="margin:8px 0">Put the <b style="color:var(--ink)">handheld seeker (S5)</b> on a table, then <b style="color:var(--ink)">tap that table</b>. It records for 8 s. Calibrated tables make alerts land on the exact table.</p>
+        <svg class="roomplan editor" id="calibMap" viewBox="0 0 400 320"></svg>
+        <p class="note mono" id="calibNote" style="margin:6px 0 0"></p>
+      </div>
+      <button class="btn primary big block" id="startSessionBtn">Start learning</button>
+      <div class="disclaimer">Use only with the exam centre's written authorisation and with students informed beforehand. Phones that are off or in flight mode cannot be detected.</div>
+    </section>
+
+    <!-- ================= EXAM · PHONE CHECK ================= -->
+    <section class="screen" id="s-check">
+      <div class="row between"><h2 class="h" style="margin:0">Phone check</h2><span class="chip" id="roomChip">B12</span></div>
+      <p class="sub" style="margin-top:4px">Room monitoring after learning.</p>
+      <div class="kpi3">
+        <div class="card"><span class="label">Elapsed</span><b class="mono" id="kElapsed">0:00</b></div>
+        <div class="card"><span class="label">Open alerts</span><b id="kOpen" style="color:var(--alert)">0</b></div>
+        <div class="card"><span class="label">Seekers</span><b id="kSeekers">1/4</b></div>
+      </div>
+      <div class="card hidden" id="verifyCard"></div>
+      <div class="card"><div class="row between" style="margin-bottom:8px"><span class="label">Room · located alerts</span><span class="viewseg only3d" id="viewSeg"><button data-v="3d" class="on">3D</button><button data-v="2d">Plan</button></span></div>
+        <div class="room3d only3d" id="room3dWrap"><canvas id="roomCanvas" aria-label="3D view of the exam room"></canvas></div>
+        <svg class="roomplan" id="zoneMap" viewBox="0 0 400 320"></svg>
+        <p class="note mono" id="modelNote" style="margin:8px 0 0"></p></div>
+      <div class="card" id="seatCard"></div>
+      <div class="card"><span class="label">Activity timeline</span><svg class="timeline" id="timeline" viewBox="0 0 400 54" preserveAspectRatio="none"></svg></div>
+      <div id="alerts"></div>
+      <div class="disclaimer">An alert is a cue to look, never proof. Devices are shown only as zones and anonymous IDs.</div>
+      <button class="btn danger block" id="endSessionBtn" style="margin-top:12px">End session &amp; save report</button>
+    </section>
+
+    <!-- ================= COMMAND POST (Apple-style) ================= -->
+    <section class="screen" id="s-cpconnect">
+      <div class="cp-large">Command Post</div>
+      <p class="cp-sub">Join the Wi-Fi <b>RubbleSeek-CP</b> on this phone, then connect. Finds arrive from every seeker over LoRa.</p>
+      <div class="cp-group">
+        <label class="cp-row"><span>Address</span><input id="cpUrl" value="http://192.168.4.1" inputmode="url" autocomplete="off"></label>
+        <div class="cp-row"><span>Wi-Fi</span><span class="cp-secondary">RubbleSeek-CP</span></div>
+      </div>
+      <button class="cp-btn primary" id="cpConnectBtn">Connect</button>
+      <button class="cp-btn" id="cpDemoBtn">Open demo command post</button>
+      <button class="cp-btn plain" id="cpBackBtn">Back</button>
+      <p class="cp-foot" id="cpErr"></p>
+    </section>
+
+    <section class="screen" id="s-cp">
+      <div class="cp-head"><div class="cp-large">Overview</div><span class="cp-live" id="cpLive"><i></i>Live</span></div>
+      <div class="cp-kpis" id="cpKpis"></div>
+      <div class="cp-card cp-mapcard"><div class="cp-card-title">Site<span id="cpMapNote"></span></div><svg id="cpMap" viewBox="0 0 400 280"></svg></div>
+      <div class="cp-section">Latest finds</div>
+      <div class="cp-group" id="cpLatest"></div>
+    </section>
+
+    <section class="screen" id="s-cpspots">
+      <div class="cp-large">Spots</div>
+      <div class="cp-seg" id="cpFilter"><button data-f="all" class="on">All</button><button data-f="0">Dig here</button><button data-f="1">On site</button><button data-f="2">Found</button></div>
+      <div class="cp-group" id="cpSpotList"></div>
+    </section>
+
+    <section class="screen" id="s-cplink">
+      <div class="cp-large">Link</div>
+      <p class="cp-sub">LoRa delivery from each seeker (research question RQ5).</p>
+      <div class="cp-card" style="display:flex;align-items:center;gap:18px"><svg id="cpRing" viewBox="0 0 120 120" width="112" height="112"></svg><div><div class="cp-big" id="cpPdr">–</div><div class="cp-secondary">packet delivery ratio</div><div class="cp-secondary mono" id="cpPdrSub"></div></div></div>
+      <div class="cp-card"><div class="cp-card-title">Signal of the last packets</div><svg id="cpSpark" viewBox="0 0 400 110" preserveAspectRatio="none" style="width:100%;height:110px"></svg><div class="cp-legend"><span><i style="background:#ff9f0a"></i>RSSI</span><span><i style="background:#0a84ff"></i>SNR × 5</span></div></div>
+      <div class="cp-section">Seekers</div>
+      <div class="cp-group" id="cpSeekers"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar hidden" id="tabsRescue">
+    <button class="tab active" data-go="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Scan</button>
+    <button class="tab" data-go="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a10 10 0 0 1 16 0"/><path d="M12 18l4-7"/></svg>Track</button>
+    <button class="tab" data-go="finds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Finds</button>
+  </nav>
+  <nav class="tabbar cp-tabbar hidden" id="tabsCp">
+    <button class="tab active" data-go="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.8"/></svg>Overview</button>
+    <button class="tab" data-go="cpspots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Spots</button>
+    <button class="tab" data-go="cplink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>Link</button>
+  </nav>
+  <nav class="tabbar hidden" id="tabsExam">
+    <button class="tab active" data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Room</button>
+    <button class="tab" data-go="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Phone check</button>
+  </nav>
+</div>
+
+<!-- settings sheet -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Settings">
+  <div class="grab"></div>
+  <h2 class="h" style="font-size:22px">Seeker settings</h2>
+  <div class="card" id="sheetInfo"></div>
+  <div class="field"><span class="label">Radio time (fair Wi-Fi vs BLE comparison)</span>
+    <div class="seg" id="radioSeg"><button data-radio="shared">Shared</button><button data-radio="wifi">Wi-Fi only</button><button data-radio="ble">BLE only</button></div>
+  </div>
+  <div class="field"><label class="label" for="tagInput">Experiment marker (written to the SD log)</label>
+    <div class="row"><input id="tagInput" placeholder="brick_30cm_android1" style="flex:1"><button class="btn" id="tagBtn">Write</button></div>
+  </div>
+  <div class="grid2">
+    <button class="btn" id="switchModeBtn">Switch mode</button>
+    <button class="btn danger" id="disconnectBtn">Disconnect</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="room.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+<script src="cp.js"></script>
+<script type="module" src="fx3d.js"></script>
+</body>
+</html>

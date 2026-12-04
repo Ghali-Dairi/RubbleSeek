@@ -1,0 +1,10 @@
+{
+  "name": "RubbleSeek",
+  "short_name": "RubbleSeek",
+  "description": "Companion app for the RubbleSeek phone-signal survivor locator.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#14181b",
+  "theme_color": "#14181b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
