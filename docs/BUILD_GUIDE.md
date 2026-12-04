@@ -88,7 +88,7 @@ On the team leader's phone: join the Wi-Fi `RubbleSeek-CP` (password in `include
 
 ## 6. Print and mount
 
-Print each case and lid. Mount in this order (see the videos in `cad/out/`):
+Print each case and lid. Mount in this order (`python3 cad/make_videos.py` renders an assembly video per device into `cad/out/`):
 1. power bank (velcro) → 2. protoboard on the 4 standoffs → 3. ESP32 on female headers → 4. LoRa, microSD, MPU →
 5. SMA pigtail through the wall hole, antenna outside → 6. OLED, button, buzzer, LED and GPS on the lid (hot glue or M2) →
 7. wires with enough slack for the lid to open → 8. close with 4 × M2.5.
